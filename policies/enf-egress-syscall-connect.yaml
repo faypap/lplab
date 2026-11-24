@@ -1,0 +1,17 @@
+apiVersion: cilium.io/v1alpha1
+kind: TracingPolicy
+metadata:
+  name: enf-egress-syscall-connect
+spec:
+  podSelector:
+    matchLabels:
+      run: egress-test      # ΜΟΝΟ το test pod, όχι όλο το cluster
+  kprobes:
+    - call: "sys_connect"
+      syscall: true
+      args:
+        - index: 0
+          type: "int"
+      selectors:
+        - matchActions:
+            - action: Sigkill
