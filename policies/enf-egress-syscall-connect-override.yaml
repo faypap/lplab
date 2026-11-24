@@ -1,0 +1,23 @@
+# Hardened variant of enf-egress-syscall-connect, following the Tetragon
+# enforcement docs: combine Override (the syscall is never executed and returns
+# an error) with Sigkill (the process is terminated synchronously).
+# Requires a kernel built with CONFIG_BPF_KPROBE_OVERRIDE.
+apiVersion: cilium.io/v1alpha1
+kind: TracingPolicy
+metadata:
+  name: enf-egress-syscall-connect-override
+spec:
+  podSelector:
+    matchLabels:
+      run: egress-test      # test pod only, not the whole cluster
+  kprobes:
+    - call: "sys_connect"
+      syscall: true
+      args:
+        - index: 0
+          type: "int"
+      selectors:
+        - matchActions:
+            - action: Override
+              argError: -1   # -EPERM
+            - action: Sigkill

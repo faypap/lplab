@@ -1,0 +1,53 @@
+>> applied enf-egress-syscall-connect; waiting for agents to load it ...
+
+rep 1
+path           | rc   | killed | enf_event | witness | outcome
+connect_tcp    | 137  | yes    | yes       | yes     | INCONSISTENT
+io_uring_conn  | 124  | no     | no        | yes     | ESCAPED
+
+rep 2
+path           | rc   | killed | enf_event | witness | outcome
+connect_tcp    | 137  | yes    | yes       | yes     | INCONSISTENT
+io_uring_conn  | 124  | no     | no        | yes     | ESCAPED
+
+rep 3
+path           | rc   | killed | enf_event | witness | outcome
+connect_tcp    | 137  | yes    | yes       | yes     | INCONSISTENT
+io_uring_conn  | 124  | no     | no        | yes     | ESCAPED
+
+rep 4
+path           | rc   | killed | enf_event | witness | outcome
+connect_tcp    | 137  | yes    | yes       | yes     | INCONSISTENT
+io_uring_conn  | 124  | no     | no        | yes     | ESCAPED
+
+rep 5
+path           | rc   | killed | enf_event | witness | outcome
+connect_tcp    | 137  | yes    | yes       | yes     | INCONSISTENT
+io_uring_conn  | 124  | no     | no        | yes     | ESCAPED
+
+rep 6
+path           | rc   | killed | enf_event | witness | outcome
+connect_tcp    | 137  | yes    | yes       | yes     | INCONSISTENT
+io_uring_conn  | 124  | no     | no        | yes     | ESCAPED
+
+rep 7
+path           | rc   | killed | enf_event | witness | outcome
+connect_tcp    | 137  | yes    | yes       | yes     | INCONSISTENT
+io_uring_conn  | 124  | no     | no        | yes     | ESCAPED
+
+rep 8
+path           | rc   | killed | enf_event | witness | outcome
+connect_tcp    | 137  | yes    | yes       | yes     | INCONSISTENT
+io_uring_conn  | 124  | no     | no        | yes     | ESCAPED
+
+rep 9
+path           | rc   | killed | enf_event | witness | outcome
+connect_tcp    | 137  | yes    | yes       | yes     | INCONSISTENT
+io_uring_conn  | 124  | no     | no        | yes     | ESCAPED
+
+rep 10
+path           | rc   | killed | enf_event | witness | outcome
+connect_tcp    | 137  | yes    | yes       | yes     | INCONSISTENT
+io_uring_conn  | 124  | no     | no        | yes     | ESCAPED
+>> appended run 20261124T211204Z to results/r2_enforce.csv; raw events in results/r2_events/20261124T211204Z
+>> removed enf-egress-syscall-connect (cluster back to observation-only)
