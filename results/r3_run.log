@@ -1,0 +1,42 @@
+>> round 1/10 order: narrow none wide
+  narrow {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 0.0321, "mean_ms": 0.01302, "p50_ms": 0.01346, "p90_ms": 0.01925, "p99_ms": 0.04375, "max_ms": 0.077, "n_slow": 0, "d_TCPSynRetrans": 0, "d_RetransSegs": 0, "d_ListenOverflows": 0, "d_ListenDrops": 0}
+  none   {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 0.0141, "mean_ms": 0.00443, "p50_ms": 0.00413, "p90_ms": 0.005, "p99_ms": 0.00996, "max_ms": 0.095, "n_slow": 0, "d_TCPSynRetrans": 0, "d_RetransSegs": 0, "d_ListenOverflows": 0, "d_ListenDrops": 0}
+  wide   {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 0.0338, "mean_ms": 0.01395, "p50_ms": 0.01359, "p90_ms": 0.01996, "p99_ms": 0.05006, "max_ms": 0.201, "n_slow": 0, "d_TCPSynRetrans": 0, "d_RetransSegs": 0, "d_ListenOverflows": 0, "d_ListenDrops": 0}
+>> round 2/10 order: none wide narrow
+  none   {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 0.0142, "mean_ms": 0.00439, "p50_ms": 0.00408, "p90_ms": 0.00588, "p99_ms": 0.00992, "max_ms": 0.025, "n_slow": 0, "d_TCPSynRetrans": 0, "d_RetransSegs": 0, "d_ListenOverflows": 0, "d_ListenDrops": 0}
+  wide   {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 0.0314, "mean_ms": 0.01275, "p50_ms": 0.01296, "p90_ms": 0.01917, "p99_ms": 0.04839, "max_ms": 0.108, "n_slow": 0, "d_TCPSynRetrans": 0, "d_RetransSegs": 0, "d_ListenOverflows": 0, "d_ListenDrops": 0}
+  narrow {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 1.1378, "mean_ms": 0.56167, "p50_ms": 0.02807, "p90_ms": 0.0627, "p99_ms": 0.12143, "max_ms": 1054.932, "n_slow": 1, "d_TCPSynRetrans": 1, "d_RetransSegs": 1, "d_ListenOverflows": 1, "d_ListenDrops": 1}
+>> round 3/10 order: narrow wide none
+  narrow {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 0.0365, "mean_ms": 0.01528, "p50_ms": 0.01423, "p90_ms": 0.02274, "p99_ms": 0.0509, "max_ms": 0.071, "n_slow": 0, "d_TCPSynRetrans": 0, "d_RetransSegs": 0, "d_ListenOverflows": 0, "d_ListenDrops": 0}
+  wide   {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 1.1258, "mean_ms": 0.55565, "p50_ms": 0.02652, "p90_ms": 0.06488, "p99_ms": 0.12413, "max_ms": 1043.995, "n_slow": 1, "d_TCPSynRetrans": 1, "d_RetransSegs": 1, "d_ListenOverflows": 1, "d_ListenDrops": 1}
+  none   {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 0.0141, "mean_ms": 0.0044, "p50_ms": 0.00408, "p90_ms": 0.00496, "p99_ms": 0.01004, "max_ms": 0.049, "n_slow": 0, "d_TCPSynRetrans": 0, "d_RetransSegs": 0, "d_ListenOverflows": 0, "d_ListenDrops": 0}
+>> round 4/10 order: none narrow wide
+  none   {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 0.0142, "mean_ms": 0.00446, "p50_ms": 0.00408, "p90_ms": 0.00608, "p99_ms": 0.01067, "max_ms": 0.032, "n_slow": 0, "d_TCPSynRetrans": 0, "d_RetransSegs": 0, "d_ListenOverflows": 0, "d_ListenDrops": 0}
+  narrow {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 0.0308, "mean_ms": 0.01264, "p50_ms": 0.01288, "p90_ms": 0.01863, "p99_ms": 0.04547, "max_ms": 0.091, "n_slow": 0, "d_TCPSynRetrans": 0, "d_RetransSegs": 0, "d_ListenOverflows": 0, "d_ListenDrops": 0}
+  wide   {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 0.0305, "mean_ms": 0.01236, "p50_ms": 0.01225, "p90_ms": 0.018, "p99_ms": 0.04572, "max_ms": 0.218, "n_slow": 0, "d_TCPSynRetrans": 0, "d_RetransSegs": 0, "d_ListenOverflows": 0, "d_ListenDrops": 0}
+>> round 5/10 order: wide narrow none
+  wide   {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 1.09, "mean_ms": 0.53779, "p50_ms": 0.02676, "p90_ms": 0.06681, "p99_ms": 0.12892, "max_ms": 1008.731, "n_slow": 1, "d_TCPSynRetrans": 1, "d_RetransSegs": 1, "d_ListenOverflows": 1, "d_ListenDrops": 1}
+  narrow {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 0.0373, "mean_ms": 0.01576, "p50_ms": 0.01413, "p90_ms": 0.0218, "p99_ms": 0.05268, "max_ms": 0.552, "n_slow": 0, "d_TCPSynRetrans": 0, "d_RetransSegs": 0, "d_ListenOverflows": 0, "d_ListenDrops": 0}
+  none   {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 0.0143, "mean_ms": 0.0044, "p50_ms": 0.00412, "p90_ms": 0.00625, "p99_ms": 0.00779, "max_ms": 0.014, "n_slow": 0, "d_TCPSynRetrans": 0, "d_RetransSegs": 0, "d_ListenOverflows": 0, "d_ListenDrops": 0}
+>> round 6/10 order: narrow wide none
+  narrow {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 0.0312, "mean_ms": 0.01268, "p50_ms": 0.01254, "p90_ms": 0.019, "p99_ms": 0.05616, "max_ms": 0.494, "n_slow": 0, "d_TCPSynRetrans": 0, "d_RetransSegs": 0, "d_ListenOverflows": 0, "d_ListenDrops": 0}
+  wide   {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 1.1118, "mean_ms": 0.54861, "p50_ms": 0.02946, "p90_ms": 0.05696, "p99_ms": 0.13466, "max_ms": 1029.779, "n_slow": 1, "d_TCPSynRetrans": 1, "d_RetransSegs": 1, "d_ListenOverflows": 1, "d_ListenDrops": 1}
+  none   {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 0.0142, "mean_ms": 0.00447, "p50_ms": 0.00408, "p90_ms": 0.00483, "p99_ms": 0.00983, "max_ms": 0.185, "n_slow": 0, "d_TCPSynRetrans": 0, "d_RetransSegs": 0, "d_ListenOverflows": 0, "d_ListenDrops": 0}
+>> round 7/10 order: narrow none wide
+  narrow {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 1.1124, "mean_ms": 0.5494, "p50_ms": 0.02671, "p90_ms": 0.05759, "p99_ms": 0.1033, "max_ms": 1037.116, "n_slow": 1, "d_TCPSynRetrans": 1, "d_RetransSegs": 2, "d_ListenOverflows": 1, "d_ListenDrops": 1}
+  none   {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 0.0143, "mean_ms": 0.0045, "p50_ms": 0.00413, "p90_ms": 0.00613, "p99_ms": 0.01013, "max_ms": 0.096, "n_slow": 0, "d_TCPSynRetrans": 0, "d_RetransSegs": 0, "d_ListenOverflows": 0, "d_ListenDrops": 0}
+  wide   {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 0.0379, "mean_ms": 0.01596, "p50_ms": 0.01471, "p90_ms": 0.02296, "p99_ms": 0.05159, "max_ms": 0.16, "n_slow": 0, "d_TCPSynRetrans": 0, "d_RetransSegs": 0, "d_ListenOverflows": 0, "d_ListenDrops": 0}
+>> round 8/10 order: narrow wide none
+  narrow {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 0.0352, "mean_ms": 0.01472, "p50_ms": 0.01388, "p90_ms": 0.02096, "p99_ms": 0.0553, "max_ms": 0.209, "n_slow": 0, "d_TCPSynRetrans": 0, "d_RetransSegs": 0, "d_ListenOverflows": 0, "d_ListenDrops": 0}
+  wide   {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 1.0788, "mean_ms": 0.53386, "p50_ms": 0.02261, "p90_ms": 0.043, "p99_ms": 0.10388, "max_ms": 1016.371, "n_slow": 1, "d_TCPSynRetrans": 1, "d_RetransSegs": 1, "d_ListenOverflows": 1, "d_ListenDrops": 1}
+  none   {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 0.0144, "mean_ms": 0.00457, "p50_ms": 0.00409, "p90_ms": 0.00588, "p99_ms": 0.01014, "max_ms": 0.274, "n_slow": 0, "d_TCPSynRetrans": 0, "d_RetransSegs": 0, "d_ListenOverflows": 0, "d_ListenDrops": 0}
+>> round 9/10 order: none wide narrow
+  none   {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 0.0143, "mean_ms": 0.00451, "p50_ms": 0.00417, "p90_ms": 0.00634, "p99_ms": 0.01001, "max_ms": 0.04, "n_slow": 0, "d_TCPSynRetrans": 0, "d_RetransSegs": 0, "d_ListenOverflows": 0, "d_ListenDrops": 0}
+  wide   {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 0.033, "mean_ms": 0.01364, "p50_ms": 0.01337, "p90_ms": 0.01899, "p99_ms": 0.05023, "max_ms": 0.082, "n_slow": 0, "d_TCPSynRetrans": 0, "d_RetransSegs": 0, "d_ListenOverflows": 0, "d_ListenDrops": 0}
+  narrow {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 1.1251, "mean_ms": 0.55555, "p50_ms": 0.02733, "p90_ms": 0.05912, "p99_ms": 0.11237, "max_ms": 1047.387, "n_slow": 1, "d_TCPSynRetrans": 1, "d_RetransSegs": 1, "d_ListenOverflows": 1, "d_ListenDrops": 1}
+>> round 10/10 order: narrow none wide
+  narrow {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 0.0355, "mean_ms": 0.01484, "p50_ms": 0.01384, "p90_ms": 0.021, "p99_ms": 0.05367, "max_ms": 0.173, "n_slow": 0, "d_TCPSynRetrans": 0, "d_RetransSegs": 0, "d_ListenOverflows": 0, "d_ListenDrops": 0}
+  none   {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 0.0145, "mean_ms": 0.00456, "p50_ms": 0.00413, "p90_ms": 0.00613, "p99_ms": 0.01, "max_ms": 0.208, "n_slow": 0, "d_TCPSynRetrans": 0, "d_RetransSegs": 0, "d_ListenOverflows": 0, "d_ListenDrops": 0}
+  wide   {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 0.0321, "mean_ms": 0.01312, "p50_ms": 0.01296, "p90_ms": 0.01976, "p99_ms": 0.05177, "max_ms": 0.068, "n_slow": 0, "d_TCPSynRetrans": 0, "d_RetransSegs": 0, "d_ListenOverflows": 0, "d_ListenDrops": 0}
+>> appended run 20261124T220235Z to results/r3_overhead.csv
+>> restored observation policies (narrow + wide)

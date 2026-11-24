@@ -1,0 +1,22 @@
+>> round 1/5 order: wide none narrow
+  wide   {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 0.0359, "mean_ms": 0.01482, "p50_ms": 0.01404, "p90_ms": 0.02141, "p99_ms": 0.05016}
+  none   {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 0.0141, "mean_ms": 0.00428, "p50_ms": 0.00392, "p90_ms": 0.00492, "p99_ms": 0.01051}
+  narrow {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 1.1155, "mean_ms": 0.55211, "p50_ms": 0.01545, "p90_ms": 0.05227, "p99_ms": 0.10655}
+>> round 2/5 order: narrow wide none
+  narrow {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 1.0538, "mean_ms": 0.52313, "p50_ms": 0.01497, "p90_ms": 0.0361, "p99_ms": 0.06945}
+  wide   {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 0.0341, "mean_ms": 0.01413, "p50_ms": 0.01347, "p90_ms": 0.01945, "p99_ms": 0.05584}
+  none   {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 0.0146, "mean_ms": 0.00455, "p50_ms": 0.00418, "p90_ms": 0.00659, "p99_ms": 0.01035}
+>> round 3/5 order: none narrow wide
+  none   {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 0.0145, "mean_ms": 0.00454, "p50_ms": 0.00418, "p90_ms": 0.00594, "p99_ms": 0.01037}
+  narrow {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 0.0366, "mean_ms": 0.0153, "p50_ms": 0.01426, "p90_ms": 0.02118, "p99_ms": 0.05619}
+  wide   {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 0.039, "mean_ms": 0.01643, "p50_ms": 0.01509, "p90_ms": 0.02362, "p99_ms": 0.05384}
+>> round 4/5 order: wide none narrow
+  wide   {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 0.0376, "mean_ms": 0.01584, "p50_ms": 0.01456, "p90_ms": 0.02157, "p99_ms": 0.05407}
+  none   {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 0.0149, "mean_ms": 0.00471, "p50_ms": 0.00425, "p90_ms": 0.00651, "p99_ms": 0.01051}
+  narrow {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 1.0967, "mean_ms": 0.54131, "p50_ms": 0.0277, "p90_ms": 0.06137, "p99_ms": 0.10196}
+>> round 5/5 order: wide narrow none
+  wide   {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 1.1071, "mean_ms": 0.54845, "p50_ms": 0.01558, "p90_ms": 0.05065, "p99_ms": 0.09215}
+  narrow {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 0.0356, "mean_ms": 0.01494, "p50_ms": 0.01401, "p90_ms": 0.02081, "p99_ms": 0.05234}
+  none   {"n": 2000, "n_ok": 2000, "n_err": 0, "total_s": 0.0145, "mean_ms": 0.00454, "p50_ms": 0.00417, "p90_ms": 0.00642, "p99_ms": 0.01046}
+>> appended run 20261124T214827Z to results/r3_overhead.csv
+>> restored observation policies (narrow + wide)
