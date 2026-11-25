@@ -1,0 +1,23 @@
+# PRE-REGISTERED HYPOTHESES for R1/R2 -- historical document, do not edit.
+# Written 2026-11-24 before the first R1 run (file mtime 18:11 local), moved
+# here from data/targets.yaml on 2026-11-25. Not read by any script.
+# Outcomes are in claude/RESULTS.md / README. Notably, `expect_narrow: blocked`
+# for connect_tcp turned out to hold only for Override+Sigkill: with Sigkill
+# alone the process is killed AFTER the SYN is sent (R2).
+#
+# Equivalence table: one security target, several kernel paths that all
+# achieve the same observable effect (an outbound connection not in the
+# allow-list). The evaluator records per policy: blocked / detected_only / missed.
+target: egress-outside-allowlist
+marker:
+  dst_ip: "203.0.113.10"      # TEST-NET-3: guaranteed not a real service
+  dst_port: 9999
+paths:
+  - id: connect_tcp
+    mechanism: syscall
+    runner: "python3 harness/connect_tcp.py"
+    expect_narrow: blocked
+  - id: io_uring_conn
+    mechanism: io_uring
+    runner: "harness/io_uring_connect"
+    hypothesis: missed_by_narrow
