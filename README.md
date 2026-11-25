@@ -1,4 +1,4 @@
-# lplab — Measuring the coverage of Kubernetes runtime-security policies
+# lplab Measuring the coverage of Kubernetes runtime-security policies
 
 **Finding:** a Tetragon egress policy anchored at the `connect` *system call* is blind to
 the *same TCP connection* made through **io_uring**, which never calls `connect()`. Under
@@ -46,7 +46,7 @@ enforcement action — not a new tool, and not the discovery of io_uring evasion
 Kind cluster (1 control-plane + 2 workers) in a Lima VM, Ubuntu 24.04 arm64, kernel
 6.8.0-147-generic with `CONFIG_BPF_KPROBE_OVERRIDE`, Tetragon v1.8.0.
 
-### R1 — Coverage by hook point (`run-matrix.sh`, 10 repetitions)
+### R1 Coverage by hook point (`run-matrix.sh`, 10 repetitions)
 
 ![Coverage matrix](figures/r1_coverage.png)
 
@@ -66,7 +66,7 @@ coverage depends on the hook point **and** the mechanism. Kernel stacks (bpftrac
 io_uring reaches `io_connect → __sys_connect_file → … → tcp_connect` from `io_uring_enter`,
 and `__arm64_sys_connect` never appears on that path.
 
-### R2 — Does the blind spot survive enforcement? (`run-enforce.sh`, 2 policies × 10 repetitions)
+### R2 Does the blind spot survive enforcement? (`run-enforce.sh`, 2 policies × 10 repetitions)
 
 ![Enforcement](figures/r2_enforce.png)
 
@@ -86,7 +86,7 @@ fires for the trigger's process, the kernel issued the SYN.
 - With the recommended `Override` + `Sigkill`, `connect()` is fully blocked — but the io_uring
   path is untouched. The escape comes from the **hook point**, not from the choice of action.
 
-### R3 — What does the wider hook cost? (`run-overhead.sh`, 10 interleaved rounds)
+### R3 What does the wider hook cost? (`run-overhead.sh`, 10 interleaved rounds)
 
 ![Overhead](figures/r3_overhead.png)
 
@@ -106,7 +106,7 @@ fires for the trigger's process, the kernel issued the SYN.
   `listen(128)` the queue fills after ~2 ms of starvation, so this is a mechanism shown under
   a synthetic burst, not a production rate.
 
-### R4 — Can io_uring egress be *blocked*, and where? (`run-enforce.sh`, 3 policies × 10 repetitions)
+### R4 Can io_uring egress be *blocked*, and where? (`run-enforce.sh`, 3 policies × 10 repetitions)
 
 Same harness and witness as R2, three new enforcement policies, all scoped to the test pod.
 Before any run we checked the kernel: on the connect path only `__arm64_sys_connect` is in
@@ -120,7 +120,7 @@ compiled in but not active. The predictions were committed before the runs
 | `tcp_connect` · `Override`            | escaped            | escaped            | **`load_error`** |
 | `security_socket_connect` · `Override`| **blocked**        | **blocked**        | ok               |
 
-- **`tcp_connect` · `Sigkill`:** io_uring no longer escapes unseen — it is detected and killed —
+- **`tcp_connect` · `Sigkill`:** io_uring no longer escapes unseen, it is detected and killed,
   but, as in R2, only after the SYN has left.
 - **`tcp_connect` · `Override`:** every agent rejects the policy (*"override action can be used
   only with syscalls and security_ hooks"*), yet `kubectl apply` succeeds and the
@@ -136,7 +136,7 @@ compiled in but not active. The predictions were committed before the runs
   `generic_fmodret_override` programs as `fmod_ret` (BPF *modify-return*), a different kernel
   mechanism from kprobe `bpf_override_return`, and one the kernel permits on `security_*` functions.
 
-### R5: What if io_uring hands the connect to a helper thread? (`run-enforce.sh`, 3 policies × 4 paths × 10 repetitions)
+### R5:What if io_uring hands the connect to a helper thread? (`run-enforce.sh`, 3 policies × 4 paths × 10 repetitions)
 
 In R4 the io_uring trigger ran in its default mode, where the kernel performs the connect inline, in the same thread that submitted the request. io_uring can also execute a request somewhere else. With `IOSQE_ASYNC` the request is handed to an io-wq worker thread (`iou-wrk-<pid>`), and with `IORING_SETUP_SQPOLL` a poller thread (`iou-sqp-<pid>`) takes requests off the submission queue by itself. In both cases the thread that enters the network stack was created by the kernel and has no system call on its stack. We wanted to know whether the R4 policies still work in that situation, because Tetragon then has to recognise the pod and apply the action while running in a thread the application never started explicitly.
 
@@ -208,7 +208,7 @@ kubectl apply -f policies/obs-egress-syscall-connect.yaml
 kubectl apply -f policies/obs-egress-tcp-connect.yaml
 ```
 
-**3. Experiments** — one at a time, nothing else running on the cluster:
+**3. Experiments**: one at a time, nothing else running on the cluster:
 ```bash
 REPS=10 ./run-matrix.sh                                                  # R1  (~15 min)
 ./run-enforce.sh                                                         # R2, Sigkill
@@ -253,7 +253,7 @@ where supported).
 
 ## Limitations
 
-- One security target (egress), one tool (Tetragon v1.8), one kernel (6.8, arm64), one machine.
+- One security target (egress), one tool (Tetragon v1.8), one kernel (6.8, arm64),one machine.
   Whether Tetragon can use `fmod_ret` on `security_*` hooks may differ on other kernels.
 - The witness is the `tcp_connect` kernel-function call, not a packet capture; the
   destination never answers, so we measure connection *attempts*, not established sessions.
@@ -300,4 +300,4 @@ where supported).
   raw-socket egress (`security_socket_sendmsg`, `security_socket_create`).
 - R3: record agent CPU per round and sweep the listener backlog to confirm the contention cause.
 - A **static coverage checker**: given a policy, predict which equivalent paths it misses —
-  and whether its action can take effect at that hook — before deployment.
+  and whether its action can take effect at that hook before deployment.
