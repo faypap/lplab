@@ -232,16 +232,21 @@ cd "$(dirname "$0")"
 OUT="data/raw/events-$(date +%Y%m%d-%H%M%S).jsonl"
 echo "Writing to $OUT"
 CMD=(kubectl logs -n kube-system -l app.kubernetes.io/name=tetragon -c export-stdout
-     -f --max-log-requests 10 --since=1s)
+     -f --tail=-1 --max-log-requests 10 --since=1s)
 if [[ -n "${1:-}" ]]; then timeout "$1" "${CMD[@]}" > "$OUT" || true; else "${CMD[@]}" > "$OUT"; fi
 echo "Done: $(wc -l < "$OUT") events"
 EOF
 
 cat > "$LAB_DIR/watch-events.sh" <<'EOF'
 #!/usr/bin/env bash
-# Live, human-readable view of events for the boutique namespace
-kubectl exec -ti -n kube-system ds/tetragon -c tetragon -- \
-  tetra getevents -o compact --namespace boutique
+# Live view of exec/exit events for a namespace (default: boutique), from ALL nodes
+NS="${1:-boutique}"
+kubectl logs -n kube-system -l app.kubernetes.io/name=tetragon -c export-stdout \
+  -f --tail=-1 --max-log-requests 10 --since=1s --prefix=false \
+| jq -r --unbuffered --arg ns "$NS" '
+    (.process_exec.process // .process_exit.process) as $p
+    | select($p != null and $p.pod.namespace == $ns)
+    | "\(if .process_exec then "🚀 exec" else "💥 exit" end)  \($p.pod.name)  \($p.binary) \($p.arguments // "")"'
 EOF
 
 cat > "$LAB_DIR/reset-boutique.sh" <<'EOF'
