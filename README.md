@@ -136,6 +136,27 @@ compiled in but not active. The predictions were committed before the runs
   `generic_fmodret_override` programs as `fmod_ret` (BPF *modify-return*), a different kernel
   mechanism from kprobe `bpf_override_return`, and one the kernel permits on `security_*` functions.
 
+### R5: What if io_uring hands the connect to a helper thread? (`run-enforce.sh`, 3 policies × 4 paths × 10 repetitions)
+
+In R4 the io_uring trigger ran in its default mode, where the kernel performs the connect inline, in the same thread that submitted the request. io_uring can also execute a request somewhere else. With `IOSQE_ASYNC` the request is handed to an io-wq worker thread (`iou-wrk-<pid>`), and with `IORING_SETUP_SQPOLL` a poller thread (`iou-sqp-<pid>`) takes requests off the submission queue by itself. In both cases the thread that enters the network stack was created by the kernel and has no system call on its stack. We wanted to know whether the R4 policies still work in that situation, because Tetragon then has to recognise the pod and apply the action while running in a thread the application never started explicitly.
+
+Before writing any hypothesis we traced the three modes with bpftrace (`harness/r5_threads.bt`, output in `results/r5_feasibility/`). All three reach `security_socket_connect` and `tcp_connect` through the same `io_connect` code, and only the calling thread differs. The hypotheses were committed in `docs/r5_hypotheses.yaml` before the first enforcement run. The trigger takes the mode as an optional third argument, so the R1 to R4 measurements still run the original code path.
+
+```bash
+EXP=r5 PATHS="connect_tcp io_uring_conn io_uring_async io_uring_sqpoll" \
+  ENF=policies/enf-egress-secsock-override.yaml ./run-enforce.sh
+```
+
+| hook · action | connect() | io_uring inline | io_uring async | io_uring sqpoll |
+|---|---|---|---|---|
+| `security_socket_connect` · Override | blocked 10/10 | blocked 10/10 | **blocked 10/10** | **blocked 10/10** |
+| `tcp_connect` · Sigkill | killed after SYN 10/10 | killed after SYN 10/10 | killed after SYN 10/10 | killed after SYN 10/10 |
+| `sys_connect` · Override + Sigkill | blocked 10/10 | escaped 10/10 | escaped 10/10 | escaped 10/10 |
+
+All three hypotheses held. The `security_socket_connect` policy stops the connection before any SYN in every io_uring mode. Sigkill at `tcp_connect` kills the whole process even when the kill is raised from a helper thread, but as before the SYN has already left. The policy on the connect syscall sees nothing in any io_uring mode, which is expected since no `connect()` call ever happens.
+
+The enforcement policies' own events show where they fired. For async and sqpoll every event carries a thread id that differs from the process id, while for `connect()` and inline io_uring the two are equal. So Tetragon matched the pod and acted from inside the helper thread. The `connect()` and inline columns reproduce R2 and R4 exactly (`analysis/plot_r4_matrix.py` checks this), which also shows that the harness change did not alter the earlier measurements. Figure 4 now includes the async and sqpoll columns.
+
 ## Design
 
 ```
@@ -240,7 +261,7 @@ where supported).
 - Policies deny every connect from the test pod; real allow-list matching on the destination
   address is not exercised.
 - io_uring was tested in its default mode, where the connect runs in the submitting thread.
-  The io-wq worker (`IOSQE_ASYNC`) and SQPOLL modes were not tested.
+  The io-wq worker (`IOSQE_ASYNC`) and SQPOLL modes were not tested in R4. R5 tests both and finds the same verdicts.
 - kind runs three "nodes" on one kernel, so each Tetragon agent attaches its own copy of every
   hook (3 programs per hooked function; one event per connect). R3's per-connect cost likely
   over-estimates a real cluster with one agent per kernel.
@@ -271,8 +292,6 @@ where supported).
 
 ## Future work
 
-- io_uring variants under the R4 policies: `IOSQE_ASYNC` (io-wq worker thread) and SQPOLL,
-  where the connect runs in a kernel thread rather than the caller's.
 - Packet-capture witness on the node, to confirm "no SYN" on the wire.
 - Compare the `security_socket_connect` kprobe + `fmod_ret` policy with a real BPF-LSM
   `socket_connect` hook (`lsm=…,bpf`, needs a reboot).
