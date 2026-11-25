@@ -25,6 +25,8 @@
 #        ENF=policies/enf-egress-syscall-connect-override.yaml ./run-enforce.sh  # R2, Override+Sigkill
 #        EXP=r4 ENF=policies/enf-egress-tcp-connect-sigkill.yaml ./run-enforce.sh   # R4-a
 #        EXP=r4 ENF=policies/enf-egress-tcp-connect-override.yaml ./run-enforce.sh  # R4-a'
+#        EXP=r5 PATHS="connect_tcp io_uring_conn io_uring_async io_uring_sqpoll" \
+#          ENF=policies/enf-egress-secsock-override.yaml ./run-enforce.sh             # R5
 #        REPS=5 ./run-enforce.sh
 #
 # Changes for R4 (R2 results are unaffected, see RESULTS.md):
@@ -34,6 +36,11 @@
 #     and must not count as the witness. In all R2 raw events every tcp_connect
 #     event comes from obs-egress-tcp-connect, so both rules agree there.
 #   - Events of LSM-hook policies (process_lsm) are collected too, for R4-b.
+#
+# Changes for R5 (R2/R4 behaviour unchanged when PATHS is unset):
+#   - PATHS selects the paths to run (default "connect_tcp io_uring_conn").
+#   - io_uring_async / io_uring_sqpoll run the same trigger with an extra mode
+#     argument (EXTRA); their MARK includes the mode so modes cannot be confused.
 set -uo pipefail
 
 NS=lptest; POD=egress-test
@@ -58,12 +65,21 @@ EVDIR=results/${EXP}_events/$ENF_NAME/$RUN_ID
 declare -A RUN=(
   [connect_tcp]="python3 /root/connect_tcp.py"
   [io_uring_conn]="/root/io_uring_connect"
+  [io_uring_async]="/root/io_uring_connect"
+  [io_uring_sqpoll]="/root/io_uring_connect"
 )
 declare -A MARK=(
   [connect_tcp]="connect_tcp.py"
   [io_uring_conn]="io_uring_connect"
+  [io_uring_async]="io_uring_connect $DST_IP $DST_PORT async"
+  [io_uring_sqpoll]="io_uring_connect $DST_IP $DST_PORT sqpoll"
 )
-ORDER=(connect_tcp io_uring_conn)
+# R5: extra trigger arguments (io_uring mode); empty for the R1-R4 paths.
+declare -A EXTRA=(
+  [io_uring_async]="async"
+  [io_uring_sqpoll]="sqpoll"
+)
+read -ra ORDER <<< "${PATHS:-connect_tcp io_uring_conn}"
 
 # Emits "function_name@policy_name" for every kprobe/LSM event of the marked process.
 collect() {   # $1 = RFC3339 start time, $2 = process marker, $3 = raw-event file
@@ -124,7 +140,7 @@ for rep in $(seq 1 "$REPS"); do
   for p in "${ORDER[@]}"; do
     EVF="$EVDIR/rep${rep}_${p}.jsonl"
     T0=$(date -u +%Y-%m-%dT%H:%M:%SZ)
-    timeout "$TRIGGER_TIMEOUT" kubectl exec -n "$NS" "$POD" -- ${RUN[$p]} "$DST_IP" "$DST_PORT" \
+    timeout "$TRIGGER_TIMEOUT" kubectl exec -n "$NS" "$POD" -- ${RUN[$p]} "$DST_IP" "$DST_PORT" ${EXTRA[$p]:-} \
       > "$EVDIR/rep${rep}_${p}.trigger.log" 2>&1
     rc=$?
     killed=no; [[ $rc -eq 137 || $rc -eq 139 ]] && killed=yes

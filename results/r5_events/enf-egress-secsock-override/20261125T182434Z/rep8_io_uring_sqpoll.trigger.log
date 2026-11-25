@@ -1,0 +1,2 @@
+mode=sqpoll pid=5652
+io_uring connect to 203.0.113.10:9999 issued (no connect syscall), mode=sqpoll, cqe->res=-1
