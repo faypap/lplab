@@ -1,0 +1,27 @@
+# R4-c mechanism, 2026-11-25T12:36:12Z, kernel 6.8.0-147-generic
+## bpftool link show (modify_return + kprobes on security_socket_connect)
+	prog_type tracing  attach_type modify_return  
+	target_obj_id 1  target_btf_id 46332  
+2: perf_event  prog 18  
+--
+	prog_type tracing  attach_type modify_return  
+	target_obj_id 1  target_btf_id 91321  
+187: tracing  prog 10878  
+	prog_type tracing  attach_type modify_return  
+	target_obj_id 1  target_btf_id 91321  
+188: perf_event  prog 10866  
+	kprobe ffffcbcb0fe5f108 security_socket_connect  
+189: perf_event  prog 10876  
+	kprobe ffffcbcb0fe5f108 security_socket_connect  
+190: tracing  prog 10888  
+	prog_type tracing  attach_type modify_return  
+	target_obj_id 1  target_btf_id 91321  
+191: perf_event  prog 10874  
+	kprobe ffffcbcb0fe5f108 security_socket_connect  
+## bpftool prog show (Tetragon override programs)
+10863: tracing  name generic_fmodret_override  tag 5cdef3c0198ad861  gpl
+10878: tracing  name generic_fmodret_override  tag 5cdef3c0198ad861  gpl
+10888: tracing  name generic_fmodret_override  tag 5cdef3c0198ad861  gpl
+## BTF ids of the modify_return targets
+btf_id 46332 -> [46332] FUNC '__hid_bpf_tail_call' type_id=33245 linkage=static
+btf_id 91321 -> [91321] FUNC 'security_socket_connect' type_id=28984 linkage=static

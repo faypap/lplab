@@ -1,0 +1,34 @@
+# policy_state for enf-egress-tcp-connect-sigkill at 2026-11-25T11:57:35Z
+## kubectl get tracingpolicy -o yaml (status)
+## pod/tetragon-htl6x: tetra tracingpolicy list
+ID   NAME                             DOMAIN   STATE     FILTERID   NAMESPACE   SENSORS          KERNELMEMORY   MODE           NPOST   NENFORCE   NMONITOR
+49   enf-egress-tcp-connect-sigkill   k8s      enabled   49         (global)    generic_kprobe   703.44 kB      enforce        0       0          0
+47   obs-egress-tcp-connect           k8s      enabled   0          (global)    generic_kprobe   703.44 kB      monitor_only   39801   0          0
+48   obs-egress-syscall-connect       k8s      enabled   0          (global)    generic_kprobe   703.44 kB      monitor_only   43727   0          0
+## pod/tetragon-htl6x: agent log lines mentioning the policy (last 60 s)
+level=info msg="adding tracing policy" name=enf-egress-tcp-connect-sigkill info="enf-egress-tcp-connect-sigkill (object:1/2aec4588-fac6-4d42-b9b7-1096f9fce343) (type:TracingPolicy/cilium.io/v1alpha1)"
+level=info msg="Added kprobe" return=false function=tcp_connect override=false enforcer=false
+level=info msg="Added generic kprobe sensor: /var/lib/tetragon/bpf_generic_kprobe_v61.o -> tcp_connect" override=false
+level=warn msg="failed to find cgroup id. Skipping container." subsystem=policy-filter error="found pod dir=/procRoot/1/root/sys/fs/cgroup/system.slice/docker-16b51f6a3fa71241734f163b70e57fd9fc6138ecf2220b4d5be6f141e4f13753.scope/kubelet.slice/kubelet-kubepods.slice/kubelet-kubepods-burstable.slice/kubelet-kubepods-burstable-podb39af37d_cd97_4399_b155_ec4990fdfad6.slice but failed to find container for id=93a9840215e54f8acd5260cf3b671ab61c96e1669842a926d2521b37585ddc5d" pod-id=b39af37d-cd97-4399-b155-ec4990fdfad6 container-id=93a9840215e54f8acd5260cf3b671ab61c96e1669842a926d2521b37585ddc5d
+## pod/tetragon-mzzcg: tetra tracingpolicy list
+ID   NAME                             DOMAIN   STATE     FILTERID   NAMESPACE   SENSORS          KERNELMEMORY   MODE           NPOST   NENFORCE   NMONITOR
+49   enf-egress-tcp-connect-sigkill   k8s      enabled   49         (global)    generic_kprobe   703.44 kB      enforce        0       0          0
+47   obs-egress-tcp-connect           k8s      enabled   0          (global)    generic_kprobe   703.44 kB      monitor_only   39811   0          0
+48   obs-egress-syscall-connect       k8s      enabled   0          (global)    generic_kprobe   703.44 kB      monitor_only   43738   0          0
+## pod/tetragon-mzzcg: agent log lines mentioning the policy (last 60 s)
+level=info msg="adding tracing policy" name=enf-egress-tcp-connect-sigkill info="enf-egress-tcp-connect-sigkill (object:1/2aec4588-fac6-4d42-b9b7-1096f9fce343) (type:TracingPolicy/cilium.io/v1alpha1)"
+level=info msg="Added kprobe" return=false function=tcp_connect override=false enforcer=false
+level=info msg="Added generic kprobe sensor: /var/lib/tetragon/bpf_generic_kprobe_v61.o -> tcp_connect" override=false
+## pod/tetragon-rsgm6: tetra tracingpolicy list
+ID   NAME                             DOMAIN   STATE     FILTERID   NAMESPACE   SENSORS          KERNELMEMORY   MODE           NPOST   NENFORCE   NMONITOR
+47   obs-egress-tcp-connect           k8s      enabled   0          (global)    generic_kprobe   703.44 kB      monitor_only   39820   0          0
+48   obs-egress-syscall-connect       k8s      enabled   0          (global)    generic_kprobe   703.44 kB      monitor_only   43748   0          0
+49   enf-egress-tcp-connect-sigkill   k8s      enabled   49         (global)    generic_kprobe   703.44 kB      enforce        0       0          0
+## pod/tetragon-rsgm6: agent log lines mentioning the policy (last 60 s)
+level=warn msg="failed to find cgroup id. Skipping container." subsystem=policy-filter error="found pod dir=/procRoot/1/root/sys/fs/cgroup/system.slice/docker-fc36201489cb88bbcc2634f6ce11a7a6da53226faff9fb1ad17e16086ebccc9b.scope/kubelet.slice/kubelet-kubepods.slice/kubelet-kubepods-burstable.slice/kubelet-kubepods-burstable-pod2c51067b_7b88_4dbb_aa01_cef3b53e25f9.slice but failed to find container for id=4c4d3c63276608c7a1c01d78e1ae87dc28e38d3a76469b28e5b8d387be38a2ec" pod-id=2c51067b-7b88-4dbb-aa01-cef3b53e25f9 container-id=4c4d3c63276608c7a1c01d78e1ae87dc28e38d3a76469b28e5b8d387be38a2ec
+level=warn msg="failed to find cgroup id. Skipping container." subsystem=policy-filter error="found pod dir=/procRoot/1/root/sys/fs/cgroup/system.slice/docker-fc36201489cb88bbcc2634f6ce11a7a6da53226faff9fb1ad17e16086ebccc9b.scope/kubelet.slice/kubelet-kubepods.slice/kubelet-kubepods-burstable.slice/kubelet-kubepods-burstable-podf4992adb_be7e_4a0b_ac4f_ebc0e888b058.slice but failed to find container for id=fa9037257af2b91f1484dbb1481bbe58764ab36f65d47cb2a443f0e6865bc99f" pod-id=f4992adb-be7e-4a0b-ac4f-ebc0e888b058 container-id=fa9037257af2b91f1484dbb1481bbe58764ab36f65d47cb2a443f0e6865bc99f
+level=warn msg="failed to find cgroup id. Skipping container." subsystem=policy-filter error="found pod dir=/procRoot/1/root/sys/fs/cgroup/system.slice/docker-fc36201489cb88bbcc2634f6ce11a7a6da53226faff9fb1ad17e16086ebccc9b.scope/kubelet.slice/kubelet-kubepods.slice/kubelet-kubepods-burstable.slice/kubelet-kubepods-burstable-pod2b17b423_a1a1_4fd9_b7eb_203aa5a6b64c.slice but failed to find container for id=4b57d62137b2e10fba19cee02d6e236901df7784f4e2b10fd66499542b926207" pod-id=2b17b423-a1a1-4fd9-b7eb-203aa5a6b64c container-id=4b57d62137b2e10fba19cee02d6e236901df7784f4e2b10fd66499542b926207
+level=info msg="adding tracing policy" name=enf-egress-tcp-connect-sigkill info="enf-egress-tcp-connect-sigkill (object:1/2aec4588-fac6-4d42-b9b7-1096f9fce343) (type:TracingPolicy/cilium.io/v1alpha1)"
+level=info msg="Added kprobe" return=false function=tcp_connect override=false enforcer=false
+level=info msg="Added generic kprobe sensor: /var/lib/tetragon/bpf_generic_kprobe_v61.o -> tcp_connect" override=false
+level=warn msg="failed to find cgroup id. Skipping container." subsystem=policy-filter error="found pod dir=/procRoot/1/root/sys/fs/cgroup/system.slice/docker-fc36201489cb88bbcc2634f6ce11a7a6da53226faff9fb1ad17e16086ebccc9b.scope/kubelet.slice/kubelet-kubepods.slice/kubelet-kubepods-burstable.slice/kubelet-kubepods-burstable-podcdbb70a0_1db8_4da5_919a_80ac5d73431e.slice but failed to find container for id=269c23ccbdd520b0195ba38999e998b102a190862f5b624fe8139771ec4c40ab" pod-id=cdbb70a0-1db8-4da5-919a-80ac5d73431e container-id=269c23ccbdd520b0195ba38999e998b102a190862f5b624fe8139771ec4c40ab

@@ -1,0 +1,31 @@
+# policy_state for enf-egress-tcp-connect-override at 2026-11-25T12:04:31Z
+## kubectl get tracingpolicy -o yaml (status)
+## pod/tetragon-htl6x: tetra tracingpolicy list
+ID   NAME                              DOMAIN   STATE        FILTERID   NAMESPACE   SENSORS          KERNELMEMORY   MODE           NPOST   NENFORCE   NMONITOR
+47   obs-egress-tcp-connect            k8s      enabled      0          (global)    generic_kprobe   703.44 kB      monitor_only   43024   0          0
+48   obs-egress-syscall-connect        k8s      enabled      0          (global)    generic_kprobe   703.44 kB      monitor_only   47135   0          0
+51   enf-egress-tcp-connect-override   k8s      load_error   0          (global)                     0 B            unknown        0       0          0
+## pod/tetragon-htl6x: agent log lines mentioning the policy (last 60 s)
+level=info msg="adding tracing policy" name=enf-egress-tcp-connect-override info="enf-egress-tcp-connect-override (object:1/b9795eda-17f7-44a2-952e-368e590bb638) (type:TracingPolicy/cilium.io/v1alpha1)"
+level=error msg="adding tracing policy failed" name=enf-egress-tcp-connect-override error="policy handler 'tracing' failed loading policy 'enf-egress-tcp-connect-override': override validation failed: override action can be used only with syscalls and security_ hooks"
+level=error msg="Reconciler error" controller=tracingpolicy controllerGroup=cilium.io controllerKind=TracingPolicy TracingPolicy.name=enf-egress-tcp-connect-override namespace="" name=enf-egress-tcp-connect-override reconcileID=bf4945a4-098d-4722-9548-fab00097b7f2 error="terminal error: policy handler 'tracing' failed loading policy 'enf-egress-tcp-connect-override': override validation failed: override action can be used only with syscalls and security_ hooks"
+## pod/tetragon-mzzcg: tetra tracingpolicy list
+ID   NAME                              DOMAIN   STATE        FILTERID   NAMESPACE   SENSORS          KERNELMEMORY   MODE           NPOST   NENFORCE   NMONITOR
+47   obs-egress-tcp-connect            k8s      enabled      0          (global)    generic_kprobe   703.44 kB      monitor_only   43033   0          0
+48   obs-egress-syscall-connect        k8s      enabled      0          (global)    generic_kprobe   703.44 kB      monitor_only   47145   0          0
+51   enf-egress-tcp-connect-override   k8s      load_error   0          (global)                     0 B            unknown        0       0          0
+## pod/tetragon-mzzcg: agent log lines mentioning the policy (last 60 s)
+level=info msg="adding tracing policy" name=enf-egress-tcp-connect-override info="enf-egress-tcp-connect-override (object:1/b9795eda-17f7-44a2-952e-368e590bb638) (type:TracingPolicy/cilium.io/v1alpha1)"
+level=error msg="adding tracing policy failed" name=enf-egress-tcp-connect-override error="policy handler 'tracing' failed loading policy 'enf-egress-tcp-connect-override': override validation failed: override action can be used only with syscalls and security_ hooks"
+level=error msg="Reconciler error" controller=tracingpolicy controllerGroup=cilium.io controllerKind=TracingPolicy TracingPolicy.name=enf-egress-tcp-connect-override namespace="" name=enf-egress-tcp-connect-override reconcileID=35297a4d-268b-47fc-aa5f-c614fce0d308 error="terminal error: policy handler 'tracing' failed loading policy 'enf-egress-tcp-connect-override': override validation failed: override action can be used only with syscalls and security_ hooks"
+## pod/tetragon-rsgm6: tetra tracingpolicy list
+ID   NAME                              DOMAIN   STATE        FILTERID   NAMESPACE   SENSORS          KERNELMEMORY   MODE           NPOST   NENFORCE   NMONITOR
+48   obs-egress-syscall-connect        k8s      enabled      0          (global)    generic_kprobe   703.44 kB      monitor_only   47155   0          0
+51   enf-egress-tcp-connect-override   k8s      load_error   0          (global)                     0 B            unknown        0       0          0
+47   obs-egress-tcp-connect            k8s      enabled      0          (global)    generic_kprobe   703.44 kB      monitor_only   43042   0          0
+## pod/tetragon-rsgm6: agent log lines mentioning the policy (last 60 s)
+level=warn msg="failed to find cgroup id. Skipping container." subsystem=policy-filter error="found pod dir=/procRoot/1/root/sys/fs/cgroup/system.slice/docker-fc36201489cb88bbcc2634f6ce11a7a6da53226faff9fb1ad17e16086ebccc9b.scope/kubelet.slice/kubelet-kubepods.slice/kubelet-kubepods-burstable.slice/kubelet-kubepods-burstable-pode7ce81be_e744_4129_aff1_a33f51ad8474.slice but failed to find container for id=04aff83f2a6a9e188164ffb554ad534db08ed7a6ad3791d1cabf2b3b811b2f07" pod-id=e7ce81be-e744-4129-aff1-a33f51ad8474 container-id=04aff83f2a6a9e188164ffb554ad534db08ed7a6ad3791d1cabf2b3b811b2f07
+level=warn msg="failed to find cgroup id. Skipping container." subsystem=policy-filter error="found pod dir=/procRoot/1/root/sys/fs/cgroup/system.slice/docker-fc36201489cb88bbcc2634f6ce11a7a6da53226faff9fb1ad17e16086ebccc9b.scope/kubelet.slice/kubelet-kubepods.slice/kubelet-kubepods-burstable.slice/kubelet-kubepods-burstable-poda40c20e5_f7e3_4f2d_a095_7588435aed9d.slice but failed to find container for id=72fa0da909a9c474b5c3fe052cf7aba270620ddd67ae2cead047dec6b3b11530" pod-id=a40c20e5-f7e3-4f2d-a095-7588435aed9d container-id=72fa0da909a9c474b5c3fe052cf7aba270620ddd67ae2cead047dec6b3b11530
+level=info msg="adding tracing policy" name=enf-egress-tcp-connect-override info="enf-egress-tcp-connect-override (object:1/b9795eda-17f7-44a2-952e-368e590bb638) (type:TracingPolicy/cilium.io/v1alpha1)"
+level=error msg="adding tracing policy failed" name=enf-egress-tcp-connect-override error="policy handler 'tracing' failed loading policy 'enf-egress-tcp-connect-override': override validation failed: override action can be used only with syscalls and security_ hooks"
+level=error msg="Reconciler error" controller=tracingpolicy controllerGroup=cilium.io controllerKind=TracingPolicy TracingPolicy.name=enf-egress-tcp-connect-override namespace="" name=enf-egress-tcp-connect-override reconcileID=3354eb0d-f86e-4a71-a462-ced26be38036 error="terminal error: policy handler 'tracing' failed loading policy 'enf-egress-tcp-connect-override': override validation failed: override action can be used only with syscalls and security_ hooks"

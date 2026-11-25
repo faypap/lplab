@@ -1,0 +1,29 @@
+# policy_state for enf-egress-secsock-override at 2026-11-25T12:21:06Z
+## kubectl get tracingpolicy -o yaml (status)
+## pod/tetragon-htl6x: tetra tracingpolicy list
+ID   NAME                          DOMAIN   STATE     FILTERID   NAMESPACE   SENSORS          KERNELMEMORY   MODE           NPOST   NENFORCE   NMONITOR
+47   obs-egress-tcp-connect        k8s      enabled   0          (global)    generic_kprobe   703.44 kB      monitor_only   50822   0          0
+48   obs-egress-syscall-connect    k8s      enabled   0          (global)    generic_kprobe   703.44 kB      monitor_only   55308   0          0
+52   enf-egress-secsock-override   k8s      enabled   52         (global)    generic_kprobe   3.32 MB        enforce        0       0          0
+## pod/tetragon-htl6x: agent log lines mentioning the policy (last 60 s)
+level=info msg="adding tracing policy" name=enf-egress-secsock-override info="enf-egress-secsock-override (object:1/94eb7efe-21d9-4439-b954-99425bac86fb) (type:TracingPolicy/cilium.io/v1alpha1)"
+level=info msg="Added kprobe" return=false function=security_socket_connect override=true enforcer=false
+level=info msg="Added generic kprobe sensor: /var/lib/tetragon/bpf_generic_kprobe_v61.o -> security_socket_connect" override=true
+## pod/tetragon-mzzcg: tetra tracingpolicy list
+ID   NAME                          DOMAIN   STATE     FILTERID   NAMESPACE   SENSORS          KERNELMEMORY   MODE           NPOST   NENFORCE   NMONITOR
+47   obs-egress-tcp-connect        k8s      enabled   0          (global)    generic_kprobe   703.44 kB      monitor_only   50832   0          0
+48   obs-egress-syscall-connect    k8s      enabled   0          (global)    generic_kprobe   703.44 kB      monitor_only   55319   0          0
+52   enf-egress-secsock-override   k8s      enabled   52         (global)    generic_kprobe   3.32 MB        enforce        0       0          0
+## pod/tetragon-mzzcg: agent log lines mentioning the policy (last 60 s)
+level=info msg="adding tracing policy" name=enf-egress-secsock-override info="enf-egress-secsock-override (object:1/94eb7efe-21d9-4439-b954-99425bac86fb) (type:TracingPolicy/cilium.io/v1alpha1)"
+level=info msg="Added kprobe" return=false function=security_socket_connect override=true enforcer=false
+level=info msg="Added generic kprobe sensor: /var/lib/tetragon/bpf_generic_kprobe_v61.o -> security_socket_connect" override=true
+## pod/tetragon-rsgm6: tetra tracingpolicy list
+ID   NAME                          DOMAIN   STATE     FILTERID   NAMESPACE   SENSORS          KERNELMEMORY   MODE           NPOST   NENFORCE   NMONITOR
+47   obs-egress-tcp-connect        k8s      enabled   0          (global)    generic_kprobe   703.44 kB      monitor_only   50840   0          0
+48   obs-egress-syscall-connect    k8s      enabled   0          (global)    generic_kprobe   703.44 kB      monitor_only   55328   0          0
+52   enf-egress-secsock-override   k8s      enabled   52         (global)    generic_kprobe   3.32 MB        enforce        0       0          0
+## pod/tetragon-rsgm6: agent log lines mentioning the policy (last 60 s)
+level=info msg="adding tracing policy" name=enf-egress-secsock-override info="enf-egress-secsock-override (object:1/94eb7efe-21d9-4439-b954-99425bac86fb) (type:TracingPolicy/cilium.io/v1alpha1)"
+level=info msg="Added kprobe" return=false function=security_socket_connect override=true enforcer=false
+level=info msg="Added generic kprobe sensor: /var/lib/tetragon/bpf_generic_kprobe_v61.o -> security_socket_connect" override=true
