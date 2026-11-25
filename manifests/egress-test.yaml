@@ -1,0 +1,34 @@
+# Test pod for R1-R3 (egress coverage, enforcement, overhead).
+#
+# This reproduces EXACTLY the pod the canonical runs were measured on
+# (originally created with `kubectl run egress-test -n lptest --image=ubuntu:24.04
+# --restart=Never -- sleep infinity`). Deliberately kept minimal:
+#   - no custom image: tools are installed at setup time by setup-testpod.sh
+#   - listener runs in the SAME container as the benchmark client (R3 depends on
+#     this: a sidecar would put it in a different CPU cgroup)
+#   - default securityContext: containerd grants CAP_NET_RAW by default, which
+#     the raw_socket trigger needs. Do not drop capabilities here.
+#
+# IMPORTANT: the label `run: egress-test` is what the enforcement policies'
+# podSelector matches. Changing it silently disables enforcement in R2.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lptest
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: egress-test
+  namespace: lptest
+  labels:
+    run: egress-test
+spec:
+  restartPolicy: Never
+  containers:
+    - name: egress-test
+      # ubuntu:24.04 pinned by the digest the canonical runs used (arm64 resolved
+      # from this multi-arch index).
+      image: docker.io/library/ubuntu@sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b
+      imagePullPolicy: IfNotPresent
+      args: ["sleep", "infinity"]

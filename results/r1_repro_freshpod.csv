@@ -1,0 +1,9 @@
+run_id,rep,path,hook,outcome,trigger_rc
+20261125T112247Z,1,connect_tcp,sys_connect,seen,0
+20261125T112247Z,1,connect_tcp,tcp_connect,seen,0
+20261125T112247Z,1,io_uring_conn,sys_connect,missed,124
+20261125T112247Z,1,io_uring_conn,tcp_connect,seen,124
+20261125T112247Z,1,sendto_udp,sys_connect,missed,0
+20261125T112247Z,1,sendto_udp,tcp_connect,missed,0
+20261125T112247Z,1,raw_socket,sys_connect,missed,0
+20261125T112247Z,1,raw_socket,tcp_connect,missed,0

@@ -1,0 +1,19 @@
+# test pod provenance, written by setup-testpod.sh
+date_utc: 2026-11-25T11:22:37Z
+node: lplab-worker2
+image_id: docker.io/library/ubuntu@sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b
+kernel: 6.8.0-147-generic  arch: aarch64
+## packages
+gcc=4:13.2.0-7ubuntu1
+liburing-dev=2.5-1build1
+procps=2:4.0.4-4ubuntu3.3
+python3=3.12.3-0ubuntu2.1
+python3-scapy=2.5.0+dfsg-2ubuntu1
+## /root sha256
+138c6b519c88c49652c9ef6fc2c9bac2c0ff2ec7011c430fd99e461eedbe5c47  connect_tcp.py
+7ecf30898401053ae49822a430995d15c6314f0a8871d57c2047880291800ba9  sendto_udp.py
+1552c0be64b92188ef5696a2414875e39fdea3c89332d9b436dc27a4c08fec5b  raw_socket.py
+089a955f51ee4c84cc98ec833c61592ebecffdb45441e40cc5fed561fb972c48  io_uring_connect.c
+c62c07fc437015858c2c92988af46686b1a1ba638c975be334487b11c216ab70  listener.py
+73937bb204568a4229e70b6c04c0fa36dc47faaa1f0578ca034269db60b24720  connect_bench.py
+d23de3aaf5b4159bfa09424f31b1dcad25ae995dad037d5d822e7c2bf8dfc231  io_uring_connect
