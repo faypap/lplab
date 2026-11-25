@@ -1,0 +1,48 @@
+# R5 (experiment alpha) - io_uring connect issued from an io_uring helper thread,
+# under the R2/R4 enforcement policies.
+# Written and committed BEFORE any R5 enforcement run. Do not edit after the runs.
+written: 2026-11-25
+kernel: 6.8.0-147-generic arm64
+tetragon: v1.8.0
+
+paths:
+  io_uring_async:  "io_uring_connect <ip> <port> async   (IOSQE_ASYNC -> io-wq worker)"
+  io_uring_sqpoll: "io_uring_connect <ip> <port> sqpoll  (IORING_SETUP_SQPOLL -> SQ poller thread)"
+  reference: "connect_tcp and io_uring inline (default) keep their R2/R4 verdicts; not re-run unless needed"
+
+feasibility_observed_before_hypotheses:   # results/r5_feasibility/ (bpftrace + obs policy events)
+  - "async: connect runs in comm=iou-wrk-<tgid>, tid=tgid+1; stack io_wq_worker <- ret_from_fork, no syscall frame"
+  - "sqpoll: connect runs in comm=iou-sqp-<tgid>, tid=tgid+1; stack io_sq_thread <- ret_from_fork, no syscall frame"
+  - "sqpoll: liburing still called io_uring_enter(flags=0x2 SQ_WAKEUP) to wake the poller; the connect itself did not run in that syscall"
+  - "both modes reach security_socket_connect and tcp_connect via io_connect+168 (same code as inline)"
+  - "obs-egress-tcp-connect emitted one event per mode with binary=/root/io_uring_connect and correct args; obs-egress-syscall-connect emitted none"
+  - "=> Tetragon attributes io-thread events to the owning process (tgid), so run-enforce.sh collect() (binary+args match) needs no change"
+
+hypotheses:
+  H1_secsock_override:
+    policy: enf-egress-secsock-override
+    prediction: "BLOCKED for async and sqpoll (enforcement event present, no witness, trigger rc 0 with cqe->res=-1)"
+    reasoning: >
+      fmod_ret rewrites the return value of security_socket_connect regardless of which
+      thread calls it. The podSelector filter should match because io threads are
+      created by the process (same tgid, same cgroup as the pod).
+    confidence: medium-high
+    would_refute: "ESCAPED (witness fired) or no enforcement event -> filter/attribution fails for io threads"
+
+  H2_tcp_connect_sigkill:
+    policy: enf-egress-tcp-connect-sigkill
+    prediction: "KILLED_AFTER_SEND for async and sqpoll (rc 137, enforcement event + witness)"
+    reasoning: >
+      The kill is sent from BPF in the io thread's context. io threads are PF_IO_WORKER,
+      not PF_KTHREAD, so bpf_send_signal should not be refused, and SIGKILL to the
+      thread group terminates the process. Least certain hypothesis: signal delivery
+      from/to io threads is special-cased in the kernel, so the process may survive
+      (event present, witness present, rc != 137).
+    confidence: medium
+    would_refute: "trigger not killed (rc 124/0) although the enforcement event is present"
+
+  H3_sys_connect_override_sigkill:
+    policy: enf-egress-syscall-connect-override
+    prediction: "ESCAPED for async and sqpoll (no enforcement event, witness fired, rc 124)"
+    reasoning: "no connect syscall on either path (bpftrace stacks)"
+    confidence: high

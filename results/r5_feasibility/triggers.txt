@@ -1,0 +1,12 @@
+--- mode=inline
+mode=inline pid=5305
+command terminated with exit code 124
+rc=124
+--- mode=async
+mode=async pid=5312
+command terminated with exit code 124
+rc=124
+--- mode=sqpoll
+mode=sqpoll pid=5320
+command terminated with exit code 124
+rc=124

@@ -1,0 +1,3 @@
+{"f":"tcp_connect","pol":"obs-egress-tcp-connect","bin":"/root/io_uring_connect","args":"203.0.113.10 9999 inline","pid":252549,"tid":252549}
+{"f":"tcp_connect","pol":"obs-egress-tcp-connect","bin":"/root/io_uring_connect","args":"203.0.113.10 9999 async","pid":252588,"tid":252589}
+{"f":"tcp_connect","pol":"obs-egress-tcp-connect","bin":"/root/io_uring_connect","args":"203.0.113.10 9999 sqpoll","pid":252623,"tid":252624}

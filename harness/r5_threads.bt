@@ -1,0 +1,13 @@
+// R5 feasibility: which thread issues the io_uring connect, per mode?
+// (curtask->flags not used: bpftrace v0.20.2 asserts on this kernel's task_struct BTF.)
+kprobe:security_socket_connect, kprobe:tcp_connect
+/ strncmp(comm, "io_uring_conn", 13) == 0 || strncmp(comm, "iou-", 4) == 0 /
+{
+  printf("%s comm=%s tgid=%d tid=%d\n%s\n", probe, comm, pid, tid, kstack(8));
+}
+tracepoint:syscalls:sys_enter_io_uring_enter
+/ strncmp(comm, "io_uring_conn", 13) == 0 /
+{
+  printf("io_uring_enter comm=%s tid=%d to_submit=%d flags=0x%x\n",
+         comm, tid, args.to_submit, args.flags);
+}

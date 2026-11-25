@@ -1,0 +1,72 @@
+Attaching 3 probes...
+io_uring_enter comm=io_uring_connec tid=253796 to_submit=1 flags=0x0
+kprobe:security_socket_connect comm=io_uring_connec tgid=253796 tid=253796
+
+        security_socket_connect+0
+        io_connect+168
+        io_issue_sqe+448
+        io_submit_sqes+312
+        __do_sys_io_uring_enter+564
+        __arm64_sys_io_uring_enter+52
+        invoke_syscall+108
+        el0_svc_common.constprop.0+276
+
+kprobe:tcp_connect comm=io_uring_connec tgid=253796 tid=253796
+
+        tcp_connect+0
+        __inet_stream_connect+360
+        inet_stream_connect+84
+        __sys_connect_file+168
+        io_connect+168
+        io_issue_sqe+448
+        io_submit_sqes+312
+        __do_sys_io_uring_enter+564
+
+io_uring_enter comm=io_uring_connec tid=253796 to_submit=0 flags=0x1
+io_uring_enter comm=io_uring_connec tid=253824 to_submit=1 flags=0x0
+io_uring_enter comm=io_uring_connec tid=253824 to_submit=0 flags=0x1
+kprobe:security_socket_connect comm=iou-wrk-253824 tgid=253824 tid=253825
+
+        security_socket_connect+0
+        io_connect+168
+        io_issue_sqe+448
+        io_wq_submit_work+284
+        io_worker_handle_work+256
+        io_wq_worker+236
+        ret_from_fork+16
+
+kprobe:tcp_connect comm=iou-wrk-253824 tgid=253824 tid=253825
+
+        tcp_connect+0
+        __inet_stream_connect+360
+        inet_stream_connect+84
+        __sys_connect_file+168
+        io_connect+168
+        io_issue_sqe+448
+        io_wq_submit_work+284
+        io_worker_handle_work+256
+
+io_uring_enter comm=io_uring_connec tid=253864 to_submit=1 flags=0x2
+io_uring_enter comm=io_uring_connec tid=253864 to_submit=0 flags=0x1
+kprobe:security_socket_connect comm=iou-sqp-253864 tgid=253864 tid=253865
+
+        security_socket_connect+0
+        io_connect+168
+        io_issue_sqe+448
+        io_submit_sqes+312
+        io_sq_thread+872
+        ret_from_fork+16
+
+kprobe:tcp_connect comm=iou-sqp-253864 tgid=253864 tid=253865
+
+        tcp_connect+0
+        __inet_stream_connect+360
+        inet_stream_connect+84
+        __sys_connect_file+168
+        io_connect+168
+        io_issue_sqe+448
+        io_submit_sqes+312
+        io_sq_thread+872
+
+
+
