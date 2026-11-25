@@ -1,0 +1,22 @@
+# R4-c (addendum): kprobe Override on the LSM entry point security_socket_connect.
+# Tetragon's own validation allows Override on "syscalls and security_ hooks"
+# (agent error message in R4-a'), and bpftrace showed that BOTH connect() and
+# io_uring pass through security_socket_connect before tcp_connect. But on this
+# kernel security_socket_connect is NOT in /sys/kernel/debug/error_injection/list.
+# Override only (no Sigkill), to isolate whether the override takes effect.
+# No args: the policy matches every connect attempt of the test pod.
+apiVersion: cilium.io/v1alpha1
+kind: TracingPolicy
+metadata:
+  name: enf-egress-secsock-override
+spec:
+  podSelector:
+    matchLabels:
+      run: egress-test      # test pod only, not the whole cluster
+  kprobes:
+    - call: "security_socket_connect"
+      syscall: false
+      selectors:
+        - matchActions:
+            - action: Override
+              argError: -1   # -EPERM

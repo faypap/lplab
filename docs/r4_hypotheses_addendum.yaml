@@ -1,0 +1,19 @@
+# ADDENDUM to docs/r4_hypotheses.yaml -- written 2026-11-25 AFTER R4-a and R4-a'
+# and BEFORE R4-c was run. The original file is not edited.
+#
+# What we learned in R4-a' that motivated this condition: Tetragon rejected Override
+# on tcp_connect with "override validation failed: override action can be used only
+# with syscalls and security_ hooks". So Tetragon's validator ALLOWS a kprobe Override
+# on security_* functions. Independently, the kernel's error-injection list on this
+# machine has 0 security_* entries (526 entries total).
+#
+# Question: on this kernel, does a kprobe Override on security_socket_connect
+# (which both connect() and io_uring reach, per bpftrace) actually block?
+conditions:
+  - id: R4-c
+    hook: "kprobe security_socket_connect"
+    action: Override (argError -1), no Sigkill
+    env: "current (no bpf LSM)"
+    expect: "not enforceable: Tetragon validation passes, but the kernel refuses to attach an overriding kprobe to a function outside the error-injection list -> load_error (or loads with no effect) -> ESCAPED for both paths"
+    alternative_if_wrong: "BLOCKED for both paths -> kprobe Override at the LSM entry point would close the io_uring gap WITHOUT enabling BPF LSM"
+    record: "policy_state.txt (agent state + log lines) and the R2/R4 verdict matrix"
