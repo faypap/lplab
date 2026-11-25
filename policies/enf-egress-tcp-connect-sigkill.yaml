@@ -1,0 +1,22 @@
+# R4-a: enforcement at the kernel function tcp_connect (which, unlike sys_connect,
+# also sees io_uring connects -- R1). Sigkill only: tcp_connect is NOT in the
+# kernel's error-injection list, so Override is not expected to work here (see
+# enf-egress-tcp-connect-override.yaml, R4-a').
+# Same scope as the R2 policies: test pod only, any destination.
+apiVersion: cilium.io/v1alpha1
+kind: TracingPolicy
+metadata:
+  name: enf-egress-tcp-connect-sigkill
+spec:
+  podSelector:
+    matchLabels:
+      run: egress-test      # test pod only, not the whole cluster
+  kprobes:
+    - call: "tcp_connect"
+      syscall: false
+      args:
+        - index: 0
+          type: "sock"
+      selectors:
+        - matchActions:
+            - action: Sigkill
