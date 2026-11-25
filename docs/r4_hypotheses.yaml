@@ -1,0 +1,68 @@
+# PRE-REGISTERED HYPOTHESES for R4 -- written BEFORE any R4 run. Do not edit
+# after the first run; outcomes go to RESULTS.md / README.
+# Written 2026-11-25, after the feasibility checks below and before any R4 policy
+# was applied to the cluster.
+#
+# Question: can the egress target "outbound TCP connection to a non-allowlisted
+# destination" be BLOCKED (not only observed / punished) for BOTH connect() and
+# io_uring, and at which hook point?
+#
+# Facts established before writing this file (kernel 6.8.0-147-generic arm64):
+#   - /sys/kernel/debug/error_injection/list: 526 entries, 0 `security_*`,
+#     0 `bpf_lsm_*`; on the connect path only `__arm64_sys_connect` is listed.
+#     => kprobe Override is possible ONLY at the syscall, which io_uring bypasses.
+#   - bpftrace stacks for the io_uring trigger: io_uring_enter -> io_connect ->
+#     security_socket_connect, and io_connect -> __sys_connect_file ->
+#     inet_stream_connect -> tcp_connect. `__arm64_sys_connect` never appears.
+#     The connect runs inline in the submitting thread (comm=io_uring_connec,
+#     tid == pid), not in an io-wq worker.
+#   - Active LSMs: lockdown,capability,landlock,yama,apparmor (no bpf);
+#     CONFIG_BPF_LSM=y, bpf_lsm_socket_connect exists in kallsyms.
+#
+# Verdicts as in R2: BLOCKED (no witness) / KILLED_AFTER_SEND (killed, witness
+# fired) / ESCAPED (not killed, witness fired). Witness = obs-egress-tcp-connect.
+target: egress-outside-allowlist
+marker: { dst_ip: "203.0.113.10", dst_port: 9999 }
+
+reference:   # already measured in R2, not re-run
+  - policy: enf-egress-syscall-connect-override
+    hook: "kprobe sys_connect"
+    action: Override+Sigkill
+    observed: { connect_tcp: BLOCKED, io_uring_conn: ESCAPED }
+
+conditions:
+  - id: R4-a
+    hook: "kprobe tcp_connect"
+    action: Sigkill
+    env: "current (no bpf LSM)"
+    expect: { connect_tcp: KILLED_AFTER_SEND, io_uring_conn: KILLED_AFTER_SEND }
+    why: >
+      tcp_connect sees both paths (R1), but SIGKILL is delivered on return to
+      user space, after tcp_connect has already built and sent the SYN.
+      Inline execution in the submitting thread => the right thread is killed.
+    caveat: >
+      Witness and enforcement hook the same function, so here the witness proves
+      tcp_connect was entered, not independently that the SYN hit the wire.
+      Acceptable because Sigkill cannot abort a function mid-way.
+
+  - id: R4-a-prime
+    hook: "kprobe tcp_connect"
+    action: Override
+    env: "current (no bpf LSM)"
+    expect: "policy is not enforceable: either rejected at load, or loads and has no effect"
+    why: "tcp_connect is not in the error-injection list"
+    record: "TracingPolicy status, Tetragon agent log lines, and the same verdict matrix"
+
+  - id: R4-b
+    hook: "lsmhook socket_connect (BPF LSM)"
+    action: Override (+Sigkill)
+    env: "lsm=...,bpf enabled at boot (VM reboot; recorded in provenance)"
+    expect: { connect_tcp: BLOCKED, io_uring_conn: BLOCKED }
+    why: >
+      Both paths pass security_socket_connect (bpftrace), which runs before
+      inet_stream_connect -> tcp_connect; a denying LSM returns before any SYN.
+    uncertainty: "whether Tetragon v1.8 supports Override on lsmhooks (docs examples only show Post)"
+
+  - id: R4-sanity
+    what: "REPS=1 ./run-matrix.sh after enabling bpf LSM"
+    expect: "same pattern as R1 (enabling bpf LSM does not change what kprobes see)"
