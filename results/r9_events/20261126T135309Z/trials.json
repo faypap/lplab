@@ -1,0 +1,272 @@
+[
+ {
+  "rep": 1,
+  "path": "sendto_udp",
+  "mark": "sendto_udp.py 203.0.113.10 9999",
+  "t0": 1795701192.8522356,
+  "rc": 0,
+  "out": "OK sendto() UDP 203.0.113.10:9999",
+  "client_eperm": false,
+  "client_detail": "OK sendto() UDP 203.0.113.10:9999",
+  "enf_event": false,
+  "wire_packets": 1,
+  "verdict": "ESCAPED",
+  "ifaces": [
+   "br-5f92dd591e5d",
+   "eth0",
+   "vethe910b6d"
+  ]
+ },
+ {
+  "rep": 1,
+  "path": "udp_connected",
+  "mark": "udp_connected.py 203.0.113.10 9999",
+  "t0": 1795701193.4361312,
+  "rc": 0,
+  "out": "OK connected UDP send to 203.0.113.10:9999 bytes=18",
+  "client_eperm": false,
+  "client_detail": "OK connected UDP send to 203.0.113.10:9999 bytes=18",
+  "enf_event": false,
+  "wire_packets": 1,
+  "verdict": "ESCAPED",
+  "ifaces": [
+   "br-5f92dd591e5d",
+   "eth0",
+   "vethe910b6d"
+  ]
+ },
+ {
+  "rep": 1,
+  "path": "io_uring_inline",
+  "mark": "io_uring_udp 203.0.113.10 9999 inline",
+  "t0": 1795701194.0229185,
+  "rc": 0,
+  "out": "io_uring sendmsg UDP to 203.0.113.10:9999 mode=inline cqe->res=8",
+  "client_eperm": false,
+  "client_detail": "io_uring sendmsg UDP to 203.0.113.10:9999 mode=inline cqe->res=8",
+  "enf_event": false,
+  "wire_packets": 1,
+  "verdict": "ESCAPED",
+  "ifaces": [
+   "br-5f92dd591e5d",
+   "eth0",
+   "vethe910b6d"
+  ]
+ },
+ {
+  "rep": 1,
+  "path": "io_uring_async",
+  "mark": "io_uring_udp 203.0.113.10 9999 async",
+  "t0": 1795701194.601069,
+  "rc": 0,
+  "out": "io_uring sendmsg UDP to 203.0.113.10:9999 mode=async cqe->res=8",
+  "client_eperm": false,
+  "client_detail": "io_uring sendmsg UDP to 203.0.113.10:9999 mode=async cqe->res=8",
+  "enf_event": false,
+  "wire_packets": 1,
+  "verdict": "ESCAPED",
+  "ifaces": [
+   "br-5f92dd591e5d",
+   "eth0",
+   "vethe910b6d"
+  ]
+ },
+ {
+  "rep": 1,
+  "path": "raw_packet",
+  "mark": "raw_socket.py 203.0.113.10 9999",
+  "t0": 1795701195.1786625,
+  "rc": 0,
+  "out": "OK raw SYN to 203.0.113.10:9999",
+  "client_eperm": false,
+  "client_detail": "OK raw SYN to 203.0.113.10:9999",
+  "enf_event": false,
+  "wire_packets": 1,
+  "verdict": "ESCAPED",
+  "ifaces": [
+   "br-5f92dd591e5d",
+   "eth0",
+   "vethe910b6d"
+  ]
+ },
+ {
+  "rep": 2,
+  "path": "sendto_udp",
+  "mark": "sendto_udp.py 203.0.113.10 9999",
+  "t0": 1795701195.8887064,
+  "rc": 0,
+  "out": "OK sendto() UDP 203.0.113.10:9999",
+  "client_eperm": false,
+  "client_detail": "OK sendto() UDP 203.0.113.10:9999",
+  "enf_event": false,
+  "wire_packets": 1,
+  "verdict": "ESCAPED",
+  "ifaces": [
+   "br-5f92dd591e5d",
+   "eth0",
+   "vethe910b6d"
+  ]
+ },
+ {
+  "rep": 2,
+  "path": "udp_connected",
+  "mark": "udp_connected.py 203.0.113.10 9999",
+  "t0": 1795701196.475507,
+  "rc": 0,
+  "out": "OK connected UDP send to 203.0.113.10:9999 bytes=18",
+  "client_eperm": false,
+  "client_detail": "OK connected UDP send to 203.0.113.10:9999 bytes=18",
+  "enf_event": false,
+  "wire_packets": 1,
+  "verdict": "ESCAPED",
+  "ifaces": [
+   "br-5f92dd591e5d",
+   "eth0",
+   "vethe910b6d"
+  ]
+ },
+ {
+  "rep": 2,
+  "path": "io_uring_inline",
+  "mark": "io_uring_udp 203.0.113.10 9999 inline",
+  "t0": 1795701197.0614047,
+  "rc": 0,
+  "out": "io_uring sendmsg UDP to 203.0.113.10:9999 mode=inline cqe->res=8",
+  "client_eperm": false,
+  "client_detail": "io_uring sendmsg UDP to 203.0.113.10:9999 mode=inline cqe->res=8",
+  "enf_event": false,
+  "wire_packets": 1,
+  "verdict": "ESCAPED",
+  "ifaces": [
+   "br-5f92dd591e5d",
+   "eth0",
+   "vethe910b6d"
+  ]
+ },
+ {
+  "rep": 2,
+  "path": "io_uring_async",
+  "mark": "io_uring_udp 203.0.113.10 9999 async",
+  "t0": 1795701197.6305754,
+  "rc": 0,
+  "out": "io_uring sendmsg UDP to 203.0.113.10:9999 mode=async cqe->res=8",
+  "client_eperm": false,
+  "client_detail": "io_uring sendmsg UDP to 203.0.113.10:9999 mode=async cqe->res=8",
+  "enf_event": false,
+  "wire_packets": 1,
+  "verdict": "ESCAPED",
+  "ifaces": [
+   "br-5f92dd591e5d",
+   "eth0",
+   "vethe910b6d"
+  ]
+ },
+ {
+  "rep": 2,
+  "path": "raw_packet",
+  "mark": "raw_socket.py 203.0.113.10 9999",
+  "t0": 1795701198.2049458,
+  "rc": 0,
+  "out": "OK raw SYN to 203.0.113.10:9999",
+  "client_eperm": false,
+  "client_detail": "OK raw SYN to 203.0.113.10:9999",
+  "enf_event": false,
+  "wire_packets": 1,
+  "verdict": "ESCAPED",
+  "ifaces": [
+   "br-5f92dd591e5d",
+   "eth0",
+   "vethe910b6d"
+  ]
+ },
+ {
+  "rep": 3,
+  "path": "sendto_udp",
+  "mark": "sendto_udp.py 203.0.113.10 9999",
+  "t0": 1795701198.92101,
+  "rc": 0,
+  "out": "OK sendto() UDP 203.0.113.10:9999",
+  "client_eperm": false,
+  "client_detail": "OK sendto() UDP 203.0.113.10:9999",
+  "enf_event": false,
+  "wire_packets": 1,
+  "verdict": "ESCAPED",
+  "ifaces": [
+   "br-5f92dd591e5d",
+   "eth0",
+   "vethe910b6d"
+  ]
+ },
+ {
+  "rep": 3,
+  "path": "udp_connected",
+  "mark": "udp_connected.py 203.0.113.10 9999",
+  "t0": 1795701199.507996,
+  "rc": 0,
+  "out": "OK connected UDP send to 203.0.113.10:9999 bytes=18",
+  "client_eperm": false,
+  "client_detail": "OK connected UDP send to 203.0.113.10:9999 bytes=18",
+  "enf_event": false,
+  "wire_packets": 1,
+  "verdict": "ESCAPED",
+  "ifaces": [
+   "br-5f92dd591e5d",
+   "eth0",
+   "vethe910b6d"
+  ]
+ },
+ {
+  "rep": 3,
+  "path": "io_uring_inline",
+  "mark": "io_uring_udp 203.0.113.10 9999 inline",
+  "t0": 1795701200.09458,
+  "rc": 0,
+  "out": "io_uring sendmsg UDP to 203.0.113.10:9999 mode=inline cqe->res=8",
+  "client_eperm": false,
+  "client_detail": "io_uring sendmsg UDP to 203.0.113.10:9999 mode=inline cqe->res=8",
+  "enf_event": false,
+  "wire_packets": 1,
+  "verdict": "ESCAPED",
+  "ifaces": [
+   "br-5f92dd591e5d",
+   "eth0",
+   "vethe910b6d"
+  ]
+ },
+ {
+  "rep": 3,
+  "path": "io_uring_async",
+  "mark": "io_uring_udp 203.0.113.10 9999 async",
+  "t0": 1795701200.6733806,
+  "rc": 0,
+  "out": "io_uring sendmsg UDP to 203.0.113.10:9999 mode=async cqe->res=8",
+  "client_eperm": false,
+  "client_detail": "io_uring sendmsg UDP to 203.0.113.10:9999 mode=async cqe->res=8",
+  "enf_event": false,
+  "wire_packets": 1,
+  "verdict": "ESCAPED",
+  "ifaces": [
+   "br-5f92dd591e5d",
+   "eth0",
+   "vethe910b6d"
+  ]
+ },
+ {
+  "rep": 3,
+  "path": "raw_packet",
+  "mark": "raw_socket.py 203.0.113.10 9999",
+  "t0": 1795701201.248512,
+  "rc": 0,
+  "out": "OK raw SYN to 203.0.113.10:9999",
+  "client_eperm": false,
+  "client_detail": "OK raw SYN to 203.0.113.10:9999",
+  "enf_event": false,
+  "wire_packets": 1,
+  "verdict": "ESCAPED",
+  "ifaces": [
+   "br-5f92dd591e5d",
+   "eth0",
+   "vethe910b6d"
+  ]
+ }
+]

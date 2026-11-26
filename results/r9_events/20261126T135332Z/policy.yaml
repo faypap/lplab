@@ -1,0 +1,30 @@
+# R9: syscall-level egress enforcement for datagrams/packets: Override (-EPERM) on every
+# send syscall (sendto, sendmsg, sendmmsg) of the test pod. This is the best a
+# syscall-anchored policy can do; io_uring's IORING_OP_SENDMSG uses none of these syscalls.
+apiVersion: cilium.io/v1alpha1
+kind: TracingPolicy
+metadata:
+  name: enf-egress-syscall-send-override
+spec:
+  podSelector:
+    matchLabels:
+      run: egress-test      # test pod only
+  kprobes:
+    - call: "sys_sendto"
+      syscall: true
+      selectors:
+        - matchActions:
+            - action: Override
+              argError: -1
+    - call: "sys_sendmsg"
+      syscall: true
+      selectors:
+        - matchActions:
+            - action: Override
+              argError: -1
+    - call: "sys_sendmmsg"
+      syscall: true
+      selectors:
+        - matchActions:
+            - action: Override
+              argError: -1

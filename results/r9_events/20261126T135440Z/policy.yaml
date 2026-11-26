@@ -1,0 +1,19 @@
+# R9: LSM-level egress enforcement for datagrams/packets: Override (-EPERM) on the LSM entry
+# point security_socket_sendmsg, which every send path reached in the R9 feasibility trace
+# (UDP sendto / connected send, io_uring sendmsg inline and async, AF_PACKET).
+# No argument filter: denies every send of the test pod (deny-all, like R4-c for connect).
+apiVersion: cilium.io/v1alpha1
+kind: TracingPolicy
+metadata:
+  name: enf-egress-secsock-sendmsg-override
+spec:
+  podSelector:
+    matchLabels:
+      run: egress-test      # test pod only
+  kprobes:
+    - call: "security_socket_sendmsg"
+      syscall: false
+      selectors:
+        - matchActions:
+            - action: Override
+              argError: -1
