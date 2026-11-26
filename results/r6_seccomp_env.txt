@@ -1,0 +1,11 @@
+run_id=20261126T120342Z
+## egress-test  Seccomp=0  node=lplab-worker2
+{}  
+## egress-test-rd  Seccomp=2  node=lplab-worker
+{}  {"seccompProfile":{"type":"RuntimeDefault"}}
+## trigger sha256: de55ad4a92ca9d2e2a0950343e3420e95294985cb8c705267c0e580e46444541
+## container runtime per node (added after the run, via kubectl; docker not accessible to the user)
+NODE                  RUNTIME              KERNEL
+lplab-control-plane   containerd://2.3.4   6.8.0-147-generic
+lplab-worker          containerd://2.3.4   6.8.0-147-generic
+lplab-worker2         containerd://2.3.4   6.8.0-147-generic

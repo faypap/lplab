@@ -56,7 +56,7 @@ declare -A SECCOMP
     echo "## $p  Seccomp=${SECCOMP[$p]}  node=$(kubectl get pod -n "$NS" "$p" -o jsonpath='{.spec.nodeName}')"
     kubectl get pod -n "$NS" "$p" -o jsonpath='{.spec.securityContext}{"  "}{.spec.containers[0].securityContext}{"\n"}'
   done
-  for n in $(kind get nodes --name lplab); do echo "## $n: $(docker exec "$n" containerd --version)"; done
+  kubectl get nodes -o custom-columns=NODE:.metadata.name,RUNTIME:.status.nodeInfo.containerRuntimeVersion,KERNEL:.status.nodeInfo.kernelVersion
   echo "## trigger sha256: $(sha256sum /tmp/iouc_static | cut -d' ' -f1)"
 } > "$ENV_OUT"
 SECCOMP[$BASE]=$(kubectl exec -n "$NS" "$BASE" -- awk '/^Seccomp:/{print $2}' /proc/1/status)

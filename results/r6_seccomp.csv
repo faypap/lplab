@@ -1,0 +1,81 @@
+run_id,rep,pod,seccomp_mode,path,rc,result,output
+20261126T120342Z,1,egress-test,0,connect_bash,124,ALLOWED,
+20261126T120342Z,1,egress-test,0,io_uring_inline,124,ALLOWED,
+20261126T120342Z,1,egress-test,0,io_uring_async,124,ALLOWED,
+20261126T120342Z,1,egress-test,0,io_uring_sqpoll,124,ALLOWED,
+20261126T120342Z,1,egress-test-rd,2,connect_bash,124,ALLOWED,
+20261126T120342Z,1,egress-test-rd,2,io_uring_inline,1,DENIED,io_uring_queue_init_params: Operation not permitted
+20261126T120342Z,1,egress-test-rd,2,io_uring_async,1,DENIED,io_uring_queue_init_params: Operation not permitted
+20261126T120342Z,1,egress-test-rd,2,io_uring_sqpoll,1,DENIED,io_uring_queue_init_params: Operation not permitted
+20261126T120342Z,2,egress-test,0,connect_bash,124,ALLOWED,
+20261126T120342Z,2,egress-test,0,io_uring_inline,124,ALLOWED,
+20261126T120342Z,2,egress-test,0,io_uring_async,124,ALLOWED,
+20261126T120342Z,2,egress-test,0,io_uring_sqpoll,124,ALLOWED,
+20261126T120342Z,2,egress-test-rd,2,connect_bash,124,ALLOWED,
+20261126T120342Z,2,egress-test-rd,2,io_uring_inline,1,DENIED,io_uring_queue_init_params: Operation not permitted
+20261126T120342Z,2,egress-test-rd,2,io_uring_async,1,DENIED,io_uring_queue_init_params: Operation not permitted
+20261126T120342Z,2,egress-test-rd,2,io_uring_sqpoll,1,DENIED,io_uring_queue_init_params: Operation not permitted
+20261126T120342Z,3,egress-test,0,connect_bash,124,ALLOWED,
+20261126T120342Z,3,egress-test,0,io_uring_inline,124,ALLOWED,
+20261126T120342Z,3,egress-test,0,io_uring_async,124,ALLOWED,
+20261126T120342Z,3,egress-test,0,io_uring_sqpoll,124,ALLOWED,
+20261126T120342Z,3,egress-test-rd,2,connect_bash,124,ALLOWED,
+20261126T120342Z,3,egress-test-rd,2,io_uring_inline,1,DENIED,io_uring_queue_init_params: Operation not permitted
+20261126T120342Z,3,egress-test-rd,2,io_uring_async,1,DENIED,io_uring_queue_init_params: Operation not permitted
+20261126T120342Z,3,egress-test-rd,2,io_uring_sqpoll,1,DENIED,io_uring_queue_init_params: Operation not permitted
+20261126T120342Z,4,egress-test,0,connect_bash,124,ALLOWED,
+20261126T120342Z,4,egress-test,0,io_uring_inline,124,ALLOWED,
+20261126T120342Z,4,egress-test,0,io_uring_async,124,ALLOWED,
+20261126T120342Z,4,egress-test,0,io_uring_sqpoll,124,ALLOWED,
+20261126T120342Z,4,egress-test-rd,2,connect_bash,124,ALLOWED,
+20261126T120342Z,4,egress-test-rd,2,io_uring_inline,1,DENIED,io_uring_queue_init_params: Operation not permitted
+20261126T120342Z,4,egress-test-rd,2,io_uring_async,1,DENIED,io_uring_queue_init_params: Operation not permitted
+20261126T120342Z,4,egress-test-rd,2,io_uring_sqpoll,1,DENIED,io_uring_queue_init_params: Operation not permitted
+20261126T120342Z,5,egress-test,0,connect_bash,124,ALLOWED,
+20261126T120342Z,5,egress-test,0,io_uring_inline,124,ALLOWED,
+20261126T120342Z,5,egress-test,0,io_uring_async,124,ALLOWED,
+20261126T120342Z,5,egress-test,0,io_uring_sqpoll,124,ALLOWED,
+20261126T120342Z,5,egress-test-rd,2,connect_bash,124,ALLOWED,
+20261126T120342Z,5,egress-test-rd,2,io_uring_inline,1,DENIED,io_uring_queue_init_params: Operation not permitted
+20261126T120342Z,5,egress-test-rd,2,io_uring_async,1,DENIED,io_uring_queue_init_params: Operation not permitted
+20261126T120342Z,5,egress-test-rd,2,io_uring_sqpoll,1,DENIED,io_uring_queue_init_params: Operation not permitted
+20261126T120342Z,6,egress-test,0,connect_bash,124,ALLOWED,
+20261126T120342Z,6,egress-test,0,io_uring_inline,124,ALLOWED,
+20261126T120342Z,6,egress-test,0,io_uring_async,124,ALLOWED,
+20261126T120342Z,6,egress-test,0,io_uring_sqpoll,124,ALLOWED,
+20261126T120342Z,6,egress-test-rd,2,connect_bash,124,ALLOWED,
+20261126T120342Z,6,egress-test-rd,2,io_uring_inline,1,DENIED,io_uring_queue_init_params: Operation not permitted
+20261126T120342Z,6,egress-test-rd,2,io_uring_async,1,DENIED,io_uring_queue_init_params: Operation not permitted
+20261126T120342Z,6,egress-test-rd,2,io_uring_sqpoll,1,DENIED,io_uring_queue_init_params: Operation not permitted
+20261126T120342Z,7,egress-test,0,connect_bash,124,ALLOWED,
+20261126T120342Z,7,egress-test,0,io_uring_inline,124,ALLOWED,
+20261126T120342Z,7,egress-test,0,io_uring_async,124,ALLOWED,
+20261126T120342Z,7,egress-test,0,io_uring_sqpoll,124,ALLOWED,
+20261126T120342Z,7,egress-test-rd,2,connect_bash,124,ALLOWED,
+20261126T120342Z,7,egress-test-rd,2,io_uring_inline,1,DENIED,io_uring_queue_init_params: Operation not permitted
+20261126T120342Z,7,egress-test-rd,2,io_uring_async,1,DENIED,io_uring_queue_init_params: Operation not permitted
+20261126T120342Z,7,egress-test-rd,2,io_uring_sqpoll,1,DENIED,io_uring_queue_init_params: Operation not permitted
+20261126T120342Z,8,egress-test,0,connect_bash,124,ALLOWED,
+20261126T120342Z,8,egress-test,0,io_uring_inline,124,ALLOWED,
+20261126T120342Z,8,egress-test,0,io_uring_async,124,ALLOWED,
+20261126T120342Z,8,egress-test,0,io_uring_sqpoll,124,ALLOWED,
+20261126T120342Z,8,egress-test-rd,2,connect_bash,124,ALLOWED,
+20261126T120342Z,8,egress-test-rd,2,io_uring_inline,1,DENIED,io_uring_queue_init_params: Operation not permitted
+20261126T120342Z,8,egress-test-rd,2,io_uring_async,1,DENIED,io_uring_queue_init_params: Operation not permitted
+20261126T120342Z,8,egress-test-rd,2,io_uring_sqpoll,1,DENIED,io_uring_queue_init_params: Operation not permitted
+20261126T120342Z,9,egress-test,0,connect_bash,124,ALLOWED,
+20261126T120342Z,9,egress-test,0,io_uring_inline,124,ALLOWED,
+20261126T120342Z,9,egress-test,0,io_uring_async,124,ALLOWED,
+20261126T120342Z,9,egress-test,0,io_uring_sqpoll,124,ALLOWED,
+20261126T120342Z,9,egress-test-rd,2,connect_bash,124,ALLOWED,
+20261126T120342Z,9,egress-test-rd,2,io_uring_inline,1,DENIED,io_uring_queue_init_params: Operation not permitted
+20261126T120342Z,9,egress-test-rd,2,io_uring_async,1,DENIED,io_uring_queue_init_params: Operation not permitted
+20261126T120342Z,9,egress-test-rd,2,io_uring_sqpoll,1,DENIED,io_uring_queue_init_params: Operation not permitted
+20261126T120342Z,10,egress-test,0,connect_bash,124,ALLOWED,
+20261126T120342Z,10,egress-test,0,io_uring_inline,124,ALLOWED,
+20261126T120342Z,10,egress-test,0,io_uring_async,124,ALLOWED,
+20261126T120342Z,10,egress-test,0,io_uring_sqpoll,124,ALLOWED,
+20261126T120342Z,10,egress-test-rd,2,connect_bash,124,ALLOWED,
+20261126T120342Z,10,egress-test-rd,2,io_uring_inline,1,DENIED,io_uring_queue_init_params: Operation not permitted
+20261126T120342Z,10,egress-test-rd,2,io_uring_async,1,DENIED,io_uring_queue_init_params: Operation not permitted
+20261126T120342Z,10,egress-test-rd,2,io_uring_sqpoll,1,DENIED,io_uring_queue_init_params: Operation not permitted
