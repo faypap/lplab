@@ -140,6 +140,7 @@ for rep in $(seq 1 "$REPS"); do
   for p in "${ORDER[@]}"; do
     EVF="$EVDIR/rep${rep}_${p}.jsonl"
     T0=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+    echo "$rep $p $(date +%s.%N)" >> "$EVDIR/trial_starts.txt"   # R8: trial start (epoch)
     timeout "$TRIGGER_TIMEOUT" kubectl exec -n "$NS" "$POD" -- ${RUN[$p]} "$DST_IP" "$DST_PORT" ${EXTRA[$p]:-} \
       > "$EVDIR/rep${rep}_${p}.trigger.log" 2>&1
     rc=$?

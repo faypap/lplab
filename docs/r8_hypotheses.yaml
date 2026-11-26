@@ -1,0 +1,29 @@
+# R8 - packet-level witness. Written and committed BEFORE the first R8 run. Do not edit after the run.
+written: 2026-11-26
+question: >
+  Until now "the SYN left" was inferred from the witness kprobe (tcp_connect@obs-egress-tcp-connect).
+  Does the wire agree? tcpdump on the Lima VM (host netns of the kind node containers, -i any) records
+  every SYN to the denied destinations (203.0.113.10:9999 and <egress-target ClusterIP>:8081) while
+  the R2/R4/R5 enforcement policies (run-enforce.sh, EXP=r8, 3 reps, WAIT=12) and the R7 allow-list
+  (run-allowlist.py --exp r8: control 2 reps, policy 3 reps) are re-run. Per trial (time window from
+  its start to the next trial's start) we count SYNs to the trial's destination on each interface and
+  take the maximum over interfaces (one packet appears on several host interfaces).
+hypotheses:
+  H1_agreement:
+    prediction: "witness fired <=> at least one SYN on the wire, in every trial (100% agreement)"
+    confidence: medium-high
+    would_refute: "witness yes / wire no (SYN built but dropped inside the node: the witness over-reports) or witness no / wire yes (the witness misses a path)"
+  H2_blocked_zero:
+    prediction: "every BLOCKED trial: 0 SYNs on the wire"
+    confidence: high
+  H3_killed_exactly_one:
+    prediction: "every KILLED_AFTER_SEND trial: exactly 1 SYN (the process dies before the first retransmission at ~1 s)"
+    confidence: medium
+    reasoning: "quantifies the R2 claim 'a Sigkill-only policy still lets one SYN out per attempt'"
+  H4_escaped_retransmits:
+    prediction: "every ESCAPED / LEAKED trial to 203.0.113.10:9999: 2 or more SYNs (retransmissions while the connect is pending)"
+    confidence: high
+  H5_denied_port_on_wire:
+    prediction: "LEAKED trials to <ClusterIP>:8081 (control run) are visible on the wire like 203.0.113.10"
+    confidence: medium
+    reasoning: "no kube-proxy rule for port 8081, so the SYN should be routed out of the node; not verified"

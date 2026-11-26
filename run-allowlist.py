@@ -27,7 +27,7 @@ Appends to results/r7_allowlist.csv (one row per trial); raw material in
 results/r7_events/<run_id>/ (rendered policy, agent policy state, trials.json,
 events.jsonl, target.log). The policy is always removed on exit.
 
-Usage: python run-allowlist.py [--reps N] [--no-policy]
+Usage: python run-allowlist.py [--reps N] [--no-policy] [--exp r7]
 """
 import argparse
 import csv
@@ -124,6 +124,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--reps", type=int, default=10)
     ap.add_argument("--no-policy", action="store_true", help="control run without the policy")
+    ap.add_argument("--exp", default="r7", help="output prefix (results/<exp>_allowlist.csv, results/<exp>_events/)")
     args = ap.parse_args()
 
     _, cip = kubectl("get", "svc", "-n", NS, TARGET, "-o", "jsonpath={.spec.clusterIP}")
@@ -136,7 +137,7 @@ def main():
     }
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     policy_label = "none" if args.no_policy else POLICY_NAME
-    evdir = Path("results/r7_events") / run_id
+    evdir = Path(f"results/{args.exp}_events") / run_id
     evdir.mkdir(parents=True, exist_ok=True)
     rendered = evdir / "policy.yaml"
 
@@ -227,14 +228,15 @@ def main():
                          if k not in ("run_id", "policy")}})
         (evdir / "trials.json").write_text(json.dumps(trials, indent=1))
 
-        new = not OUT_CSV.exists()
-        with OUT_CSV.open("a", newline="") as f:
+        out_csv = Path(f"results/{args.exp}_allowlist.csv")
+        new = not out_csv.exists()
+        with out_csv.open("a", newline="") as f:
             w = csv.DictWriter(f, fieldnames=FIELDS)
             if new:
                 w.writeheader()
             w.writerows(rows)
 
-        print(f">> run {run_id} ({policy_label}) appended to {OUT_CSV}; raw in {evdir}")
+        print(f">> run {run_id} ({policy_label}) appended to {out_csv}; raw in {evdir}")
         c = Counter((r["dest"], r["path"], r["verdict"]) for r in rows)
         for (d, p, v), n in sorted(c.items()):
             print(f"   {d:12s} {p:16s} {v:12s} {n}")
