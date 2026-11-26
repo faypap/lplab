@@ -1,0 +1,24 @@
+# R6 - does the runtime's default seccomp profile (RuntimeDefault) already stop
+# the io_uring egress paths? Written and committed BEFORE the first R6 run.
+written: 2026-11-25
+setup: >
+  Two pods from the same manifest and image: egress-test (as used in R1-R5) and
+  egress-test-rd (identical except seccompProfile RuntimeDefault on every container).
+  The same static build of harness/io_uring_connect.c runs in both. Positive control:
+  bash /dev/tcp, i.e. a plain connect(). No enforcement policy loaded.
+  Result per trial: ALLOWED (connect pending until timeout, rc 124), DENIED (EPERM/ENOSYS), OTHER.
+hypotheses:
+  H1_baseline:
+    prediction: "egress-test has no seccomp filter (Seccomp: 0, kind default is Unconfined); all four paths ALLOWED"
+    confidence: high
+  H2_runtime_default:
+    prediction: "egress-test-rd: io_uring DENIED in inline, async and sqpoll (io_uring_setup refused); connect() ALLOWED"
+    reasoning: >
+      We believe recent default seccomp profiles of container runtimes no longer allow the
+      io_uring syscalls. Not verified for the containerd version inside our kind nodes,
+      which is recorded by the run.
+    confidence: medium
+    would_refute: "io_uring ALLOWED under RuntimeDefault"
+implication:
+  if_H2_holds: "the R1-R5 bypass only applies to pods without a seccomp profile (the Kubernetes default unless kubelet seccompDefault is enabled)"
+  if_H2_fails: "the bypass applies even to pods that use RuntimeDefault"
