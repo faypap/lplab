@@ -1,0 +1,7 @@
+run_id,rep,path,trigger_rc,killed,enf_event,witness_tcp_connect,outcome
+20261126T132150Z,1,connect_tcp,137,yes,yes,yes,KILLED_AFTER_SEND
+20261126T132150Z,1,io_uring_conn,124,no,no,yes,ESCAPED
+20261126T132150Z,2,connect_tcp,137,yes,yes,yes,KILLED_AFTER_SEND
+20261126T132150Z,2,io_uring_conn,124,no,no,yes,ESCAPED
+20261126T132150Z,3,connect_tcp,137,yes,yes,yes,KILLED_AFTER_SEND
+20261126T132150Z,3,io_uring_conn,124,no,no,yes,ESCAPED

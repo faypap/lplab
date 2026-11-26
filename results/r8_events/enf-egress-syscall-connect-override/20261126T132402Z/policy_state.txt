@@ -1,0 +1,32 @@
+# policy_state for enf-egress-syscall-connect-override at 2026-11-26T13:24:12Z
+## kubectl get tracingpolicy -o yaml (status)
+## pod/tetragon-htl6x: tetra tracingpolicy list
+ID   NAME                                  DOMAIN   STATE     FILTERID   NAMESPACE   SENSORS          KERNELMEMORY   MODE           NPOST    NENFORCE   NMONITOR
+47   obs-egress-tcp-connect                k8s      enabled   0          (global)    generic_kprobe   703.44 kB      monitor_only   212900   0          0
+48   obs-egress-syscall-connect            k8s      enabled   0          (global)    generic_kprobe   703.44 kB      monitor_only   230019   0          0
+61   enf-egress-syscall-connect-override   k8s      enabled   61         (global)    generic_kprobe   3.32 MB        enforce        0        0          0
+## pod/tetragon-htl6x: agent log lines mentioning the policy (last 60 s)
+level=info msg="Sensor unloaded" sensor=generic_kprobe maps-error=[]
+level=info msg="adding tracing policy" name=enf-egress-syscall-connect-override info="enf-egress-syscall-connect-override (object:1/556b226b-427a-4deb-820c-69543dadf85e) (type:TracingPolicy/cilium.io/v1alpha1)"
+level=info msg="Added kprobe" return=false function=__arm64_sys_connect override=true enforcer=false
+level=info msg="Added generic kprobe sensor: /var/lib/tetragon/bpf_generic_kprobe_v61.o -> __arm64_sys_connect" override=true
+## pod/tetragon-mzzcg: tetra tracingpolicy list
+ID   NAME                                  DOMAIN   STATE     FILTERID   NAMESPACE   SENSORS          KERNELMEMORY   MODE           NPOST    NENFORCE   NMONITOR
+47   obs-egress-tcp-connect                k8s      enabled   0          (global)    generic_kprobe   703.44 kB      monitor_only   212908   0          0
+48   obs-egress-syscall-connect            k8s      enabled   0          (global)    generic_kprobe   703.44 kB      monitor_only   230028   0          0
+61   enf-egress-syscall-connect-override   k8s      enabled   61         (global)    generic_kprobe   3.32 MB        enforce        0        0          0
+## pod/tetragon-mzzcg: agent log lines mentioning the policy (last 60 s)
+level=info msg="Sensor unloaded" sensor=generic_kprobe maps-error=[]
+level=info msg="adding tracing policy" name=enf-egress-syscall-connect-override info="enf-egress-syscall-connect-override (object:1/556b226b-427a-4deb-820c-69543dadf85e) (type:TracingPolicy/cilium.io/v1alpha1)"
+level=info msg="Added kprobe" return=false function=__arm64_sys_connect override=true enforcer=false
+level=info msg="Added generic kprobe sensor: /var/lib/tetragon/bpf_generic_kprobe_v61.o -> __arm64_sys_connect" override=true
+## pod/tetragon-rsgm6: tetra tracingpolicy list
+ID   NAME                                  DOMAIN   STATE     FILTERID   NAMESPACE   SENSORS          KERNELMEMORY   MODE           NPOST    NENFORCE   NMONITOR
+61   enf-egress-syscall-connect-override   k8s      enabled   61         (global)    generic_kprobe   3.32 MB        enforce        0        0          0
+47   obs-egress-tcp-connect                k8s      enabled   0          (global)    generic_kprobe   703.44 kB      monitor_only   212919   0          0
+48   obs-egress-syscall-connect            k8s      enabled   0          (global)    generic_kprobe   703.44 kB      monitor_only   230040   0          0
+## pod/tetragon-rsgm6: agent log lines mentioning the policy (last 60 s)
+level=info msg="Sensor unloaded" sensor=generic_kprobe maps-error=[]
+level=info msg="adding tracing policy" name=enf-egress-syscall-connect-override info="enf-egress-syscall-connect-override (object:1/556b226b-427a-4deb-820c-69543dadf85e) (type:TracingPolicy/cilium.io/v1alpha1)"
+level=info msg="Added kprobe" return=false function=__arm64_sys_connect override=true enforcer=false
+level=info msg="Added generic kprobe sensor: /var/lib/tetragon/bpf_generic_kprobe_v61.o -> __arm64_sys_connect" override=true

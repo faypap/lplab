@@ -1,0 +1,6 @@
+enforce enf-egress-syscall-connect results/r8_events/enf-egress-syscall-connect/20261126T132150Z
+enforce enf-egress-syscall-connect-override results/r8_events/enf-egress-syscall-connect-override/20261126T132402Z
+enforce enf-egress-tcp-connect-sigkill results/r8_events/enf-egress-tcp-connect-sigkill/20261126T132646Z
+enforce enf-egress-secsock-override results/r8_events/enf-egress-secsock-override/20261126T132759Z
+allowlist none results/r8_events/20261126T133116Z
+allowlist enf-egress-allowlist-secsock results/r8_events/20261126T133255Z
