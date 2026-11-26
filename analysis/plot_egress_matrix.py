@@ -43,8 +43,8 @@ SEND_COLS = [("sendto_udp", "sendto()"),
 CONNECT_ROWS = [
     ("sys_connect · Override + Sigkill", "R2 + R5", "r2", "enf-egress-syscall-connect-override"),
     ("tcp_connect · Sigkill", "R4 + R5", "r4", "enf-egress-tcp-connect-sigkill"),
-    ("security_socket_connect · Override", "R4 + R5, deny-all", "r4", "enf-egress-secsock-override"),
-    ("security_socket_connect · Override", "R7, allow-list: denied destinations", "r7", "enf-egress-allowlist-secsock"),
+    ("security_socket_connect · Override (deny-all)", "R4 + R5", "r4", "enf-egress-secsock-override"),
+    ("security_socket_connect · Override (allow-list)", "R7, denied destinations only", "r7", "enf-egress-allowlist-secsock"),
 ]
 SEND_ROWS = [
     ("sendto / sendmsg / sendmmsg · Override", "R9, syscalls", "enf-egress-syscall-send-override"),
@@ -142,10 +142,10 @@ def plot(rd, out_dir):
     send_rows = [(label, note, send_cells(rd, policy)) for label, note, policy in SEND_ROWS]
 
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10})
-    rh, cw, x_label, x0 = 0.66, 1.55, 0.25, 4.15
+    rh, cw, x_label, x0 = 0.66, 1.55, 0.25, 3.55
     width = x0 + len(SEND_COLS) * cw + 0.25
     n_rows = len(connect_rows) + len(send_rows)
-    height = 1.0 + 2 * (0.55 + 0.62 + 0.35) + n_rows * rh + 0.55
+    height = 1.15 + 2 * (0.55 + 0.62) + 0.35 + n_rows * rh + 0.3
     fig = plt.figure(figsize=(width, height), facecolor=m.SURFACE)
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, width); ax.set_ylim(0, height); ax.axis("off")
