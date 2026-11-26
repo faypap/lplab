@@ -1,0 +1,47 @@
+# R7: allow-list egress at the LSM entry point security_socket_connect.
+# Allowed: exactly one destination, 10.96.137.209:80 (the egress-target
+# ClusterIP service; the hook sees the service address, before kube-proxy's DNAT).
+# Every other IPv4/IPv6 connect of the test pod is denied with Override (-EPERM).
+# Two selectors, because selectors are ORed while the filters inside one selector are ANDed:
+#   A: inet family AND destination address != allowed            -> deny
+#   B: inet family AND address == allowed AND port != allowed     -> deny
+# The Family filter keeps non-IP connects (e.g. AF_UNIX) out of scope.
+# Rendered by run-allowlist.py, which replaces 10.96.137.209 and 80.
+apiVersion: cilium.io/v1alpha1
+kind: TracingPolicy
+metadata:
+  name: enf-egress-allowlist-secsock
+spec:
+  podSelector:
+    matchLabels:
+      run: egress-test      # test pod only
+  kprobes:
+    - call: "security_socket_connect"
+      syscall: false
+      args:
+        - index: 1
+          type: "sockaddr"
+      selectors:
+        - matchArgs:
+            - index: 1
+              operator: "Family"
+              values: ["AF_INET", "AF_INET6"]
+            - index: 1
+              operator: "NotDAddr"
+              values: ["10.96.137.209"]
+          matchActions:
+            - action: Override
+              argError: -1
+        - matchArgs:
+            - index: 1
+              operator: "Family"
+              values: ["AF_INET", "AF_INET6"]
+            - index: 1
+              operator: "DAddr"
+              values: ["10.96.137.209"]
+            - index: 1
+              operator: "NotDPort"
+              values: ["80"]
+          matchActions:
+            - action: Override
+              argError: -1

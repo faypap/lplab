@@ -1,0 +1,22 @@
+# R7 addendum - written after the first policy run was rejected at load, BEFORE the next run.
+# docs/r7_hypotheses.yaml is kept unedited.
+written: 2026-11-26
+observed_since_r7_hypotheses:
+  control_run_20261126T125517Z: "H0 confirmed: allowed ALLOWED 3/3, denied_addr and denied_port LEAKED 3/3, all four paths"
+  policy_run_20261126T125740Z: >
+    All three agents report STATE load_error for enf-egress-allowlist-secsock with
+    "parseMatchArgs error: sockaddr only supports [not]saddr, [not]sport[priv], and family".
+    kubectl apply reported "created". run-allowlist.py detected the load_error, removed the
+    policy and measured nothing (results/r7_events/20261126T125740Z/policy_state.txt).
+  meaning: >
+    A sockaddr argument carries a single address/port, which Tetragon matches with the S*
+    operators. In security_socket_connect that single address is the DESTINATION, so
+    "destination != X" must be written NotSAddr X. H1 is refuted for the operator names;
+    whether two filters on the same arg index are accepted is still untested.
+change: "policy template: NotDAddr -> NotSAddr, DAddr -> SAddr, NotDPort -> NotSPort (nothing else)"
+hypotheses:
+  H1b_policy_loads:
+    prediction: "all three agents load the renamed policy (state enabled), including two/three filters on arg index 1 in one selector"
+    confidence: medium
+    would_refute: "load_error again; the run aborts before measuring"
+  H2_H3_H4: "unchanged from docs/r7_hypotheses.yaml (allowed ALLOWED 10/10; denied_addr and denied_port BLOCKED 10/10; all four paths)"

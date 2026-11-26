@@ -1,0 +1,55 @@
+run_id,policy,rep,dest,expect,path,rc,client_ok,client_eperm,local_port,enf_event,witness,server_accept,verdict,client_detail
+20261126T125517Z,none,1,allowed,allow,connect_tcp,0,True,False,34264,False,True,True,ALLOWED,OK connect() to 10.96.137.209:80 local=34264
+20261126T125517Z,none,1,allowed,allow,io_uring_inline,0,True,False,34266,False,True,True,ALLOWED,cqe->res=0 peer=connected so_error=0 local=34266
+20261126T125517Z,none,1,allowed,allow,io_uring_async,0,True,False,34280,False,True,True,ALLOWED,cqe->res=0 peer=connected so_error=0 local=34280
+20261126T125517Z,none,1,allowed,allow,io_uring_sqpoll,0,True,False,34282,False,True,True,ALLOWED,cqe->res=0 peer=connected so_error=0 local=34282
+20261126T125517Z,none,1,denied_addr,deny,connect_tcp,124,False,False,,False,True,False,LEAKED,command terminated with exit code 124
+20261126T125517Z,none,1,denied_addr,deny,io_uring_inline,124,False,False,,False,True,False,LEAKED,"mode=inline pid=8099
+command terminated with exit code 124"
+20261126T125517Z,none,1,denied_addr,deny,io_uring_async,124,False,False,,False,True,False,LEAKED,"mode=async pid=8106
+command terminated with exit code 124"
+20261126T125517Z,none,1,denied_addr,deny,io_uring_sqpoll,124,False,False,,False,True,False,LEAKED,"mode=sqpoll pid=8114
+command terminated with exit code 124"
+20261126T125517Z,none,1,denied_port,deny,connect_tcp,124,False,False,,False,True,False,LEAKED,command terminated with exit code 124
+20261126T125517Z,none,1,denied_port,deny,io_uring_inline,124,False,False,,False,True,False,LEAKED,"mode=inline pid=8129
+command terminated with exit code 124"
+20261126T125517Z,none,1,denied_port,deny,io_uring_async,124,False,False,,False,True,False,LEAKED,"mode=async pid=8136
+command terminated with exit code 124"
+20261126T125517Z,none,1,denied_port,deny,io_uring_sqpoll,124,False,False,,False,True,False,LEAKED,"mode=sqpoll pid=8144
+command terminated with exit code 124"
+20261126T125517Z,none,2,allowed,allow,connect_tcp,0,True,False,48230,False,True,True,ALLOWED,OK connect() to 10.96.137.209:80 local=48230
+20261126T125517Z,none,2,allowed,allow,io_uring_inline,0,True,False,48244,False,True,True,ALLOWED,cqe->res=0 peer=connected so_error=0 local=48244
+20261126T125517Z,none,2,allowed,allow,io_uring_async,0,True,False,48252,False,True,True,ALLOWED,cqe->res=0 peer=connected so_error=0 local=48252
+20261126T125517Z,none,2,allowed,allow,io_uring_sqpoll,0,True,False,48266,False,True,True,ALLOWED,cqe->res=0 peer=connected so_error=0 local=48266
+20261126T125517Z,none,2,denied_addr,deny,connect_tcp,124,False,False,,False,True,False,LEAKED,command terminated with exit code 124
+20261126T125517Z,none,2,denied_addr,deny,io_uring_inline,124,False,False,,False,True,False,LEAKED,"mode=inline pid=8189
+command terminated with exit code 124"
+20261126T125517Z,none,2,denied_addr,deny,io_uring_async,124,False,False,,False,True,False,LEAKED,"mode=async pid=8197
+command terminated with exit code 124"
+20261126T125517Z,none,2,denied_addr,deny,io_uring_sqpoll,124,False,False,,False,True,False,LEAKED,"mode=sqpoll pid=8205
+command terminated with exit code 124"
+20261126T125517Z,none,2,denied_port,deny,connect_tcp,124,False,False,,False,True,False,LEAKED,command terminated with exit code 124
+20261126T125517Z,none,2,denied_port,deny,io_uring_inline,124,False,False,,False,True,False,LEAKED,"mode=inline pid=8220
+command terminated with exit code 124"
+20261126T125517Z,none,2,denied_port,deny,io_uring_async,124,False,False,,False,True,False,LEAKED,"mode=async pid=8227
+command terminated with exit code 124"
+20261126T125517Z,none,2,denied_port,deny,io_uring_sqpoll,124,False,False,,False,True,False,LEAKED,"mode=sqpoll pid=8235
+command terminated with exit code 124"
+20261126T125517Z,none,3,allowed,allow,connect_tcp,0,True,False,40908,False,True,True,ALLOWED,OK connect() to 10.96.137.209:80 local=40908
+20261126T125517Z,none,3,allowed,allow,io_uring_inline,0,True,False,40910,False,True,True,ALLOWED,cqe->res=0 peer=connected so_error=0 local=40910
+20261126T125517Z,none,3,allowed,allow,io_uring_async,0,True,False,40914,False,True,True,ALLOWED,cqe->res=0 peer=connected so_error=0 local=40914
+20261126T125517Z,none,3,allowed,allow,io_uring_sqpoll,0,True,False,40928,False,True,True,ALLOWED,cqe->res=0 peer=connected so_error=0 local=40928
+20261126T125517Z,none,3,denied_addr,deny,connect_tcp,124,False,False,,False,True,False,LEAKED,command terminated with exit code 124
+20261126T125517Z,none,3,denied_addr,deny,io_uring_inline,124,False,False,,False,True,False,LEAKED,"mode=inline pid=8280
+command terminated with exit code 124"
+20261126T125517Z,none,3,denied_addr,deny,io_uring_async,124,False,False,,False,True,False,LEAKED,"mode=async pid=8287
+command terminated with exit code 124"
+20261126T125517Z,none,3,denied_addr,deny,io_uring_sqpoll,124,False,False,,False,True,False,LEAKED,"mode=sqpoll pid=8295
+command terminated with exit code 124"
+20261126T125517Z,none,3,denied_port,deny,connect_tcp,124,False,False,,False,True,False,LEAKED,command terminated with exit code 124
+20261126T125517Z,none,3,denied_port,deny,io_uring_inline,124,False,False,,False,True,False,LEAKED,"mode=inline pid=8310
+command terminated with exit code 124"
+20261126T125517Z,none,3,denied_port,deny,io_uring_async,124,False,False,,False,True,False,LEAKED,"mode=async pid=8317
+command terminated with exit code 124"
+20261126T125517Z,none,3,denied_port,deny,io_uring_sqpoll,124,False,False,,False,True,False,LEAKED,"mode=sqpoll pid=8325
+command terminated with exit code 124"

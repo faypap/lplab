@@ -7,6 +7,11 @@
 #   B: inet family AND address == allowed AND port != allowed     -> deny
 # The Family filter keeps non-IP connects (e.g. AF_UNIX) out of scope.
 # Rendered by run-allowlist.py, which replaces ${ALLOWED_IP} and ${ALLOWED_PORT}.
+# NOTE (R7 addendum): a sockaddr argument holds ONE address/port, which Tetragon matches
+# with the S* operators only (DAddr/DPort are rejected at load with
+# "sockaddr only supports [not]saddr, [not]sport[priv], and family"). In
+# security_socket_connect that address is the DESTINATION, so SAddr/SPort below
+# mean destination address/port.
 apiVersion: cilium.io/v1alpha1
 kind: TracingPolicy
 metadata:
@@ -27,7 +32,7 @@ spec:
               operator: "Family"
               values: ["AF_INET", "AF_INET6"]
             - index: 1
-              operator: "NotDAddr"
+              operator: "NotSAddr"
               values: ["${ALLOWED_IP}"]
           matchActions:
             - action: Override
@@ -37,10 +42,10 @@ spec:
               operator: "Family"
               values: ["AF_INET", "AF_INET6"]
             - index: 1
-              operator: "DAddr"
+              operator: "SAddr"
               values: ["${ALLOWED_IP}"]
             - index: 1
-              operator: "NotDPort"
+              operator: "NotSPort"
               values: ["${ALLOWED_PORT}"]
           matchActions:
             - action: Override
