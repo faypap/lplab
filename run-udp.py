@@ -14,6 +14,8 @@ enforcement policy fired; the client output shows EPERM.
 Verdict: BLOCKED   no packet on the wire, and an enforcement event or EPERM
          ESCAPED   at least one packet on the wire
          NOT_SENT  no packet, no event, no EPERM (trigger problem)
+         EXEC_FAILED  kubectl exec itself failed, the trigger never ran
+With a policy, a preflight `kubectl exec <pod> -- true` must succeed before measuring.
 
 Usage: python run-udp.py --policy policies/<p>.yaml [--reps N]
        python run-udp.py --no-policy [--reps N]      (control)
@@ -122,6 +124,13 @@ def main():
             if not applied or not wait_policy_loaded(evdir, name):
                 return 1
             print(f">> {name} enabled on all agents", file=sys.stderr)
+            rc, out = kubectl("exec", "-n", NS, CLIENT, "--", "true")
+            (evdir / "preflight_exec.txt").write_text(f"rc={rc}\n{out}")
+            if rc != 0:
+                print("!! kubectl exec into the test pod fails with this policy loaded "
+                      "(see preflight_exec.txt); not measuring", file=sys.stderr)
+                return 1
+            print(">> preflight: kubectl exec works with the policy loaded", file=sys.stderr)
 
         tcpdump = subprocess.Popen(["sudo", "tcpdump", "-i", "any", "-nn", "-U", "-Z", "root",
                                     "-w", tmp_pcap, f"dst host {DST_IP}"],
@@ -192,7 +201,9 @@ def main():
         n = max(per_if.values()) if per_if else 0
         enf = any(e["policy"] == name and t["t0"] - 0.2 <= e["t"] < hi and t["mark"] in e["text"]
                   for e in events)
-        if n > 0:
+        if "error executing command in container" in t["out"]:
+            verdict = "EXEC_FAILED"
+        elif n > 0:
             verdict = "ESCAPED"
         elif enf or t["client_eperm"]:
             verdict = "BLOCKED"

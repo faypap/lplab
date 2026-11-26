@@ -1,0 +1,27 @@
+# R9 (addendum): Override (-EPERM) on the LSM entry point security_socket_sendmsg, restricted
+# to IP and packet sockets of the test pod. The unfiltered version
+# (enf-egress-secsock-sendmsg-override) broke `kubectl exec` into the pod, most likely because
+# the hook also runs for sends on AF_UNIX sockets used by the container runtime
+# (run 20261126T135440Z, invalid). AF_UNIX / AF_NETLINK sends are left alone here.
+apiVersion: cilium.io/v1alpha1
+kind: TracingPolicy
+metadata:
+  name: enf-egress-secsock-sendmsg-inet-override
+spec:
+  podSelector:
+    matchLabels:
+      run: egress-test      # test pod only
+  kprobes:
+    - call: "security_socket_sendmsg"
+      syscall: false
+      args:
+        - index: 0
+          type: "socket"
+      selectors:
+        - matchArgs:
+            - index: 0
+              operator: "Family"
+              values: ["AF_INET", "AF_INET6", "AF_PACKET"]
+          matchActions:
+            - action: Override
+              argError: -1

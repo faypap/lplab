@@ -1,0 +1,30 @@
+# R9 addendum - written after the unfiltered security_socket_sendmsg run, BEFORE the next run.
+# docs/r9_hypotheses.yaml is kept unedited.
+written: 2026-11-26
+observed_since_r9_hypotheses:
+  control_20261126T135309Z: "H0 confirmed: all five paths ESCAPED, 1 packet each"
+  syscall_policy_20261126T135332Z: "H1 confirmed: sendto_udp, udp_connected, raw_packet BLOCKED (EPERM, 0 packets, enforcement events on __arm64_sys_sendto); io_uring inline/async ESCAPED (1 packet, no event)"
+  unfiltered_sendmsg_20261126T135440Z: >
+    INVALID. Every trial failed in kubectl exec ("error executing command in container"),
+    so no trigger ran; the 0 packets and the "EPERM" text came from the failed exec, not from
+    the triggers. The harness wrongly labelled these trials BLOCKED, and commit ce061a2's
+    message ("blocks all five paths") is wrong. H2 is UNTESTED, neither confirmed nor refuted.
+  likely_cause: >
+    security_socket_sendmsg runs for every send on any socket, including write() on AF_UNIX
+    sockets, which the container runtime uses while starting a process in the container. A
+    deny-all policy on this hook therefore breaks exec into the pod (a deny-all on
+    security_socket_connect, R4-c, did not). Not verified beyond this observation.
+changes:
+  - "run-udp.py: after loading the policy, `kubectl exec <pod> -- true` must succeed, else abort before measuring"
+  - "run-udp.py: a trial whose kubectl exec failed is EXEC_FAILED, never BLOCKED"
+  - "new policy enf-egress-secsock-sendmsg-inet-override: same hook, arg 0 type socket, Family in AF_INET/AF_INET6/AF_PACKET"
+hypotheses:
+  H3b_loads:
+    prediction: "the family-filtered policy loads on all three agents (Family operator on a socket arg, AF_PACKET accepted)"
+    confidence: medium
+  H6_exec_works:
+    prediction: "with the family-filtered policy loaded, kubectl exec into the test pod works (preflight passes)"
+    confidence: medium-high
+  H2b_all_blocked:
+    prediction: "all five paths BLOCKED with the trigger actually running: python reports Operation not permitted, io_uring cqe->res=-1, Scapy fails on send; 0 packets on the wire; enforcement events present"
+    confidence: medium
