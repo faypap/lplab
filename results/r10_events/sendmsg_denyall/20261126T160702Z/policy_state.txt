@@ -1,0 +1,17 @@
+## pod/tetragon-htl6x
+ID   NAME                                       DOMAIN   STATE     FILTERID   NAMESPACE   SENSORS          KERNELMEMORY   MODE           NPOST    NENFORCE   NMONITOR
+47   obs-egress-tcp-connect                     k8s      enabled   0          (global)    generic_kprobe   703.44 kB      monitor_only   265854   0          0
+48   obs-egress-syscall-connect                 k8s      enabled   0          (global)    generic_kprobe   703.44 kB      monitor_only   284047   0          0
+73   enf-egress-secsock-sendmsg-inet-override   k8s      enabled   73         (global)    generic_kprobe   3.32 MB        enforce        0        0          0
+
+## pod/tetragon-mzzcg
+ID   NAME                                       DOMAIN   STATE     FILTERID   NAMESPACE   SENSORS          KERNELMEMORY   MODE           NPOST    NENFORCE   NMONITOR
+48   obs-egress-syscall-connect                 k8s      enabled   0          (global)    generic_kprobe   703.44 kB      monitor_only   284056   0          0
+73   enf-egress-secsock-sendmsg-inet-override   k8s      enabled   73         (global)    generic_kprobe   3.32 MB        enforce        0        0          0
+47   obs-egress-tcp-connect                     k8s      enabled   0          (global)    generic_kprobe   703.44 kB      monitor_only   265862   0          0
+
+## pod/tetragon-rsgm6
+ID   NAME                                       DOMAIN   STATE     FILTERID   NAMESPACE   SENSORS          KERNELMEMORY   MODE           NPOST    NENFORCE   NMONITOR
+47   obs-egress-tcp-connect                     k8s      enabled   0          (global)    generic_kprobe   703.44 kB      monitor_only   265869   0          0
+48   obs-egress-syscall-connect                 k8s      enabled   0          (global)    generic_kprobe   703.44 kB      monitor_only   284064   0          0
+73   enf-egress-secsock-sendmsg-inet-override   k8s      enabled   73         (global)    generic_kprobe   3.32 MB        enforce        0        0          0

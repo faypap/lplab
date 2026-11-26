@@ -1,3 +1,6 @@
 # Runs whose verdicts must not be used. Columns: run_id  experiment  reason.
 # Raw data stays in place as evidence; details in results/<exp>_events/<run_id>/INVALID.md.
 20261126T135440Z  R9  kubectl exec failed in every trial (deny-all on security_socket_sendmsg); no trigger ran; the CSV verdicts BLOCKED are wrong
+# R10 note: the run tagged "sendmsg_allowlist" (policy enf-egress-allowlist-sendmsg) was a Family
+# deny-all, not a destination allow-list, so it duplicated the R9 deny-all result. Removed, not kept.
+# A selective allow-list at security_socket_sendmsg was not tested (destination is in msg_name).

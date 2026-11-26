@@ -16,7 +16,7 @@ MANIFEST=manifests/egress-test.yaml
 PORT=15000
 DST_IP=203.0.113.10; DST_PORT=9999          # TEST-NET-3, unresponsive by design
 PROVENANCE=results/testpod_provenance.txt
-FILES=(connect_tcp.py sendto_udp.py raw_socket.py io_uring_connect.c listener.py connect_bench.py io_uring_udp.c udp_connected.py)
+FILES=(connect_tcp.py sendto_udp.py raw_socket.py io_uring_connect.c listener.py connect_bench.py io_uring_udp.c udp_connected.py tfo_connect.py connect_mapped.py)
 
 say()  { printf '\033[1;34m[setup-testpod]\033[0m %s\n' "$*"; }
 fail() { printf '\033[1;31m[setup-testpod] FAIL:\033[0m %s\n' "$*" >&2; exit 1; }
