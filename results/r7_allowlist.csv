@@ -53,3 +53,123 @@ command terminated with exit code 124"
 command terminated with exit code 124"
 20261126T125517Z,none,3,denied_port,deny,io_uring_sqpoll,124,False,False,,False,True,False,LEAKED,"mode=sqpoll pid=8325
 command terminated with exit code 124"
+20261126T130830Z,enf-egress-allowlist-secsock,1,allowed,allow,connect_tcp,0,True,False,43898,False,True,True,ALLOWED,OK connect() to 10.96.137.209:80 local=43898
+20261126T130830Z,enf-egress-allowlist-secsock,1,allowed,allow,io_uring_inline,0,True,False,43914,False,True,True,ALLOWED,cqe->res=0 peer=connected so_error=0 local=43914
+20261126T130830Z,enf-egress-allowlist-secsock,1,allowed,allow,io_uring_async,0,True,False,43928,False,True,True,ALLOWED,cqe->res=0 peer=connected so_error=0 local=43928
+20261126T130830Z,enf-egress-allowlist-secsock,1,allowed,allow,io_uring_sqpoll,0,True,False,43936,False,True,True,ALLOWED,cqe->res=0 peer=connected so_error=0 local=43936
+20261126T130830Z,enf-egress-allowlist-secsock,1,denied_addr,deny,connect_tcp,0,False,True,,True,False,False,BLOCKED,"connect() attempted, result: [Errno 1] Operation not permitted"
+20261126T130830Z,enf-egress-allowlist-secsock,1,denied_addr,deny,io_uring_inline,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,1,denied_addr,deny,io_uring_async,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,1,denied_addr,deny,io_uring_sqpoll,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,1,denied_port,deny,connect_tcp,0,False,True,,True,False,False,BLOCKED,"connect() attempted, result: [Errno 1] Operation not permitted"
+20261126T130830Z,enf-egress-allowlist-secsock,1,denied_port,deny,io_uring_inline,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,1,denied_port,deny,io_uring_async,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,1,denied_port,deny,io_uring_sqpoll,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,2,allowed,allow,connect_tcp,0,True,False,43946,False,True,True,ALLOWED,OK connect() to 10.96.137.209:80 local=43946
+20261126T130830Z,enf-egress-allowlist-secsock,2,allowed,allow,io_uring_inline,0,True,False,43950,False,True,True,ALLOWED,cqe->res=0 peer=connected so_error=0 local=43950
+20261126T130830Z,enf-egress-allowlist-secsock,2,allowed,allow,io_uring_async,0,True,False,43952,False,True,True,ALLOWED,cqe->res=0 peer=connected so_error=0 local=43952
+20261126T130830Z,enf-egress-allowlist-secsock,2,allowed,allow,io_uring_sqpoll,0,True,False,43966,False,True,True,ALLOWED,cqe->res=0 peer=connected so_error=0 local=43966
+20261126T130830Z,enf-egress-allowlist-secsock,2,denied_addr,deny,connect_tcp,0,False,True,,True,False,False,BLOCKED,"connect() attempted, result: [Errno 1] Operation not permitted"
+20261126T130830Z,enf-egress-allowlist-secsock,2,denied_addr,deny,io_uring_inline,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,2,denied_addr,deny,io_uring_async,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,2,denied_addr,deny,io_uring_sqpoll,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,2,denied_port,deny,connect_tcp,0,False,True,,True,False,False,BLOCKED,"connect() attempted, result: [Errno 1] Operation not permitted"
+20261126T130830Z,enf-egress-allowlist-secsock,2,denied_port,deny,io_uring_inline,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,2,denied_port,deny,io_uring_async,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,2,denied_port,deny,io_uring_sqpoll,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,3,allowed,allow,connect_tcp,0,True,False,59322,False,True,True,ALLOWED,OK connect() to 10.96.137.209:80 local=59322
+20261126T130830Z,enf-egress-allowlist-secsock,3,allowed,allow,io_uring_inline,0,True,False,59324,False,True,True,ALLOWED,cqe->res=0 peer=connected so_error=0 local=59324
+20261126T130830Z,enf-egress-allowlist-secsock,3,allowed,allow,io_uring_async,0,True,False,59334,False,True,True,ALLOWED,cqe->res=0 peer=connected so_error=0 local=59334
+20261126T130830Z,enf-egress-allowlist-secsock,3,allowed,allow,io_uring_sqpoll,0,True,False,59344,False,True,True,ALLOWED,cqe->res=0 peer=connected so_error=0 local=59344
+20261126T130830Z,enf-egress-allowlist-secsock,3,denied_addr,deny,connect_tcp,0,False,True,,True,False,False,BLOCKED,"connect() attempted, result: [Errno 1] Operation not permitted"
+20261126T130830Z,enf-egress-allowlist-secsock,3,denied_addr,deny,io_uring_inline,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,3,denied_addr,deny,io_uring_async,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,3,denied_addr,deny,io_uring_sqpoll,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,3,denied_port,deny,connect_tcp,0,False,True,,True,False,False,BLOCKED,"connect() attempted, result: [Errno 1] Operation not permitted"
+20261126T130830Z,enf-egress-allowlist-secsock,3,denied_port,deny,io_uring_inline,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,3,denied_port,deny,io_uring_async,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,3,denied_port,deny,io_uring_sqpoll,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,4,allowed,allow,connect_tcp,0,True,False,59352,False,True,True,ALLOWED,OK connect() to 10.96.137.209:80 local=59352
+20261126T130830Z,enf-egress-allowlist-secsock,4,allowed,allow,io_uring_inline,0,True,False,59360,False,True,True,ALLOWED,cqe->res=0 peer=connected so_error=0 local=59360
+20261126T130830Z,enf-egress-allowlist-secsock,4,allowed,allow,io_uring_async,0,True,False,59374,False,True,True,ALLOWED,cqe->res=0 peer=connected so_error=0 local=59374
+20261126T130830Z,enf-egress-allowlist-secsock,4,allowed,allow,io_uring_sqpoll,0,True,False,59388,False,True,True,ALLOWED,cqe->res=0 peer=connected so_error=0 local=59388
+20261126T130830Z,enf-egress-allowlist-secsock,4,denied_addr,deny,connect_tcp,0,False,True,,True,False,False,BLOCKED,"connect() attempted, result: [Errno 1] Operation not permitted"
+20261126T130830Z,enf-egress-allowlist-secsock,4,denied_addr,deny,io_uring_inline,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,4,denied_addr,deny,io_uring_async,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,4,denied_addr,deny,io_uring_sqpoll,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,4,denied_port,deny,connect_tcp,0,False,True,,True,False,False,BLOCKED,"connect() attempted, result: [Errno 1] Operation not permitted"
+20261126T130830Z,enf-egress-allowlist-secsock,4,denied_port,deny,io_uring_inline,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,4,denied_port,deny,io_uring_async,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,4,denied_port,deny,io_uring_sqpoll,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,5,allowed,allow,connect_tcp,0,True,False,59400,False,True,True,ALLOWED,OK connect() to 10.96.137.209:80 local=59400
+20261126T130830Z,enf-egress-allowlist-secsock,5,allowed,allow,io_uring_inline,0,True,False,59402,False,True,True,ALLOWED,cqe->res=0 peer=connected so_error=0 local=59402
+20261126T130830Z,enf-egress-allowlist-secsock,5,allowed,allow,io_uring_async,0,True,False,52834,False,True,True,ALLOWED,cqe->res=0 peer=connected so_error=0 local=52834
+20261126T130830Z,enf-egress-allowlist-secsock,5,allowed,allow,io_uring_sqpoll,0,True,False,52836,False,True,True,ALLOWED,cqe->res=0 peer=connected so_error=0 local=52836
+20261126T130830Z,enf-egress-allowlist-secsock,5,denied_addr,deny,connect_tcp,0,False,True,,True,False,False,BLOCKED,"connect() attempted, result: [Errno 1] Operation not permitted"
+20261126T130830Z,enf-egress-allowlist-secsock,5,denied_addr,deny,io_uring_inline,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,5,denied_addr,deny,io_uring_async,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,5,denied_addr,deny,io_uring_sqpoll,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,5,denied_port,deny,connect_tcp,0,False,True,,True,False,False,BLOCKED,"connect() attempted, result: [Errno 1] Operation not permitted"
+20261126T130830Z,enf-egress-allowlist-secsock,5,denied_port,deny,io_uring_inline,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,5,denied_port,deny,io_uring_async,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,5,denied_port,deny,io_uring_sqpoll,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,6,allowed,allow,connect_tcp,0,True,False,52846,False,True,True,ALLOWED,OK connect() to 10.96.137.209:80 local=52846
+20261126T130830Z,enf-egress-allowlist-secsock,6,allowed,allow,io_uring_inline,0,True,False,52862,False,True,True,ALLOWED,cqe->res=0 peer=connected so_error=0 local=52862
+20261126T130830Z,enf-egress-allowlist-secsock,6,allowed,allow,io_uring_async,0,True,False,52864,False,True,True,ALLOWED,cqe->res=0 peer=connected so_error=0 local=52864
+20261126T130830Z,enf-egress-allowlist-secsock,6,allowed,allow,io_uring_sqpoll,0,True,False,52874,False,True,True,ALLOWED,cqe->res=0 peer=connected so_error=0 local=52874
+20261126T130830Z,enf-egress-allowlist-secsock,6,denied_addr,deny,connect_tcp,0,False,True,,True,False,False,BLOCKED,"connect() attempted, result: [Errno 1] Operation not permitted"
+20261126T130830Z,enf-egress-allowlist-secsock,6,denied_addr,deny,io_uring_inline,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,6,denied_addr,deny,io_uring_async,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,6,denied_addr,deny,io_uring_sqpoll,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,6,denied_port,deny,connect_tcp,0,False,True,,True,False,False,BLOCKED,"connect() attempted, result: [Errno 1] Operation not permitted"
+20261126T130830Z,enf-egress-allowlist-secsock,6,denied_port,deny,io_uring_inline,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,6,denied_port,deny,io_uring_async,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,6,denied_port,deny,io_uring_sqpoll,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,7,allowed,allow,connect_tcp,0,True,False,52886,False,True,True,ALLOWED,OK connect() to 10.96.137.209:80 local=52886
+20261126T130830Z,enf-egress-allowlist-secsock,7,allowed,allow,io_uring_inline,0,True,False,52890,False,True,True,ALLOWED,cqe->res=0 peer=connected so_error=0 local=52890
+20261126T130830Z,enf-egress-allowlist-secsock,7,allowed,allow,io_uring_async,0,True,False,52896,False,True,True,ALLOWED,cqe->res=0 peer=connected so_error=0 local=52896
+20261126T130830Z,enf-egress-allowlist-secsock,7,allowed,allow,io_uring_sqpoll,0,True,False,52910,False,True,True,ALLOWED,cqe->res=0 peer=connected so_error=0 local=52910
+20261126T130830Z,enf-egress-allowlist-secsock,7,denied_addr,deny,connect_tcp,0,False,True,,True,False,False,BLOCKED,"connect() attempted, result: [Errno 1] Operation not permitted"
+20261126T130830Z,enf-egress-allowlist-secsock,7,denied_addr,deny,io_uring_inline,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,7,denied_addr,deny,io_uring_async,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,7,denied_addr,deny,io_uring_sqpoll,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,7,denied_port,deny,connect_tcp,0,False,True,,True,False,False,BLOCKED,"connect() attempted, result: [Errno 1] Operation not permitted"
+20261126T130830Z,enf-egress-allowlist-secsock,7,denied_port,deny,io_uring_inline,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,7,denied_port,deny,io_uring_async,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,7,denied_port,deny,io_uring_sqpoll,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,8,allowed,allow,connect_tcp,0,True,False,51304,False,True,True,ALLOWED,OK connect() to 10.96.137.209:80 local=51304
+20261126T130830Z,enf-egress-allowlist-secsock,8,allowed,allow,io_uring_inline,0,True,False,51318,False,True,True,ALLOWED,cqe->res=0 peer=connected so_error=0 local=51318
+20261126T130830Z,enf-egress-allowlist-secsock,8,allowed,allow,io_uring_async,0,True,False,51328,False,True,True,ALLOWED,cqe->res=0 peer=connected so_error=0 local=51328
+20261126T130830Z,enf-egress-allowlist-secsock,8,allowed,allow,io_uring_sqpoll,0,True,False,51336,False,True,True,ALLOWED,cqe->res=0 peer=connected so_error=0 local=51336
+20261126T130830Z,enf-egress-allowlist-secsock,8,denied_addr,deny,connect_tcp,0,False,True,,True,False,False,BLOCKED,"connect() attempted, result: [Errno 1] Operation not permitted"
+20261126T130830Z,enf-egress-allowlist-secsock,8,denied_addr,deny,io_uring_inline,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,8,denied_addr,deny,io_uring_async,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,8,denied_addr,deny,io_uring_sqpoll,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,8,denied_port,deny,connect_tcp,0,False,True,,True,False,False,BLOCKED,"connect() attempted, result: [Errno 1] Operation not permitted"
+20261126T130830Z,enf-egress-allowlist-secsock,8,denied_port,deny,io_uring_inline,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,8,denied_port,deny,io_uring_async,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,8,denied_port,deny,io_uring_sqpoll,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,9,allowed,allow,connect_tcp,0,True,False,51342,False,True,True,ALLOWED,OK connect() to 10.96.137.209:80 local=51342
+20261126T130830Z,enf-egress-allowlist-secsock,9,allowed,allow,io_uring_inline,0,True,False,51346,False,True,True,ALLOWED,cqe->res=0 peer=connected so_error=0 local=51346
+20261126T130830Z,enf-egress-allowlist-secsock,9,allowed,allow,io_uring_async,0,True,False,51356,False,True,True,ALLOWED,cqe->res=0 peer=connected so_error=0 local=51356
+20261126T130830Z,enf-egress-allowlist-secsock,9,allowed,allow,io_uring_sqpoll,0,True,False,51372,False,True,True,ALLOWED,cqe->res=0 peer=connected so_error=0 local=51372
+20261126T130830Z,enf-egress-allowlist-secsock,9,denied_addr,deny,connect_tcp,0,False,True,,True,False,False,BLOCKED,"connect() attempted, result: [Errno 1] Operation not permitted"
+20261126T130830Z,enf-egress-allowlist-secsock,9,denied_addr,deny,io_uring_inline,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,9,denied_addr,deny,io_uring_async,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,9,denied_addr,deny,io_uring_sqpoll,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,9,denied_port,deny,connect_tcp,0,False,True,,True,False,False,BLOCKED,"connect() attempted, result: [Errno 1] Operation not permitted"
+20261126T130830Z,enf-egress-allowlist-secsock,9,denied_port,deny,io_uring_inline,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,9,denied_port,deny,io_uring_async,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,9,denied_port,deny,io_uring_sqpoll,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,10,allowed,allow,connect_tcp,0,True,False,45772,False,True,True,ALLOWED,OK connect() to 10.96.137.209:80 local=45772
+20261126T130830Z,enf-egress-allowlist-secsock,10,allowed,allow,io_uring_inline,0,True,False,45778,False,True,True,ALLOWED,cqe->res=0 peer=connected so_error=0 local=45778
+20261126T130830Z,enf-egress-allowlist-secsock,10,allowed,allow,io_uring_async,0,True,False,45792,False,True,True,ALLOWED,cqe->res=0 peer=connected so_error=0 local=45792
+20261126T130830Z,enf-egress-allowlist-secsock,10,allowed,allow,io_uring_sqpoll,0,True,False,45802,False,True,True,ALLOWED,cqe->res=0 peer=connected so_error=0 local=45802
+20261126T130830Z,enf-egress-allowlist-secsock,10,denied_addr,deny,connect_tcp,0,False,True,,True,False,False,BLOCKED,"connect() attempted, result: [Errno 1] Operation not permitted"
+20261126T130830Z,enf-egress-allowlist-secsock,10,denied_addr,deny,io_uring_inline,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,10,denied_addr,deny,io_uring_async,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,10,denied_addr,deny,io_uring_sqpoll,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,10,denied_port,deny,connect_tcp,0,False,True,,True,False,False,BLOCKED,"connect() attempted, result: [Errno 1] Operation not permitted"
+20261126T130830Z,enf-egress-allowlist-secsock,10,denied_port,deny,io_uring_inline,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,10,denied_port,deny,io_uring_async,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
+20261126T130830Z,enf-egress-allowlist-secsock,10,denied_port,deny,io_uring_sqpoll,0,False,True,,True,False,False,BLOCKED,cqe->res=-1 peer=none so_error=0 local=0
