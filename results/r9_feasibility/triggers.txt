@@ -1,0 +1,15 @@
+--- sendto_udp.py
+OK sendto() UDP 203.0.113.10:9999
+rc=0
+--- udp connect+send (python)
+sent 8
+rc=0
+--- io_uring_udp inline
+io_uring sendmsg UDP to 203.0.113.10:9999 mode=inline cqe->res=8
+rc=0
+--- io_uring_udp async
+io_uring sendmsg UDP to 203.0.113.10:9999 mode=async cqe->res=8
+rc=0
+--- raw_socket.py
+OK raw SYN to 203.0.113.10:9999
+rc=0

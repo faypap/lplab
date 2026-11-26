@@ -1,0 +1,14 @@
+// R9 feasibility: which kernel hooks do the UDP / raw egress paths go through?
+// Matches the triggers: python3 (sendto_udp.py, raw_socket.py, connected-UDP one-liner),
+// io_uring_udp and its io-wq workers (iou-wrk-*).
+kprobe:security_socket_sendmsg, kprobe:security_socket_connect, kprobe:udp_sendmsg,
+kprobe:raw_sendmsg, kprobe:packet_sendmsg, kprobe:ip_output
+/ comm == "python3" || strncmp(comm, "io_uring_udp", 12) == 0 || strncmp(comm, "iou-", 4) == 0 /
+{
+  printf("%s comm=%s tgid=%d tid=%d\n%s\n", probe, comm, pid, tid, kstack(5));
+}
+kprobe:security_socket_create
+/ comm == "python3" || strncmp(comm, "io_uring_udp", 12) == 0 /
+{
+  printf("%s comm=%s family=%d type=%d protocol=%d\n", probe, comm, arg0, arg1, arg2);
+}

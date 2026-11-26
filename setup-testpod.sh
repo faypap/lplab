@@ -16,7 +16,7 @@ MANIFEST=manifests/egress-test.yaml
 PORT=15000
 DST_IP=203.0.113.10; DST_PORT=9999          # TEST-NET-3, unresponsive by design
 PROVENANCE=results/testpod_provenance.txt
-FILES=(connect_tcp.py sendto_udp.py raw_socket.py io_uring_connect.c listener.py connect_bench.py)
+FILES=(connect_tcp.py sendto_udp.py raw_socket.py io_uring_connect.c listener.py connect_bench.py io_uring_udp.c udp_connected.py)
 
 say()  { printf '\033[1;34m[setup-testpod]\033[0m %s\n' "$*"; }
 fail() { printf '\033[1;31m[setup-testpod] FAIL:\033[0m %s\n' "$*" >&2; exit 1; }
@@ -51,6 +51,7 @@ say "copied ${#FILES[@]} files to /root"
 
 # 4. Build the io_uring trigger (build line from the header of io_uring_connect.c).
 px 'cd /root && gcc -O2 -o io_uring_connect io_uring_connect.c -luring'
+px 'cd /root && gcc -O2 -o io_uring_udp io_uring_udp.c -luring'   # R9
 say "built /root/io_uring_connect"
 
 # 5. Listener for R3. A plain `nohup ... &` inside kubectl exec dies with the exec

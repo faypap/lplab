@@ -1,0 +1,38 @@
+# R9 - UDP and packet-socket egress: syscall-level vs LSM-level enforcement.
+# Written and committed BEFORE the first R9 run. Do not edit after the runs.
+written: 2026-11-26
+kernel: 6.8.0-147-generic arm64
+tetragon: v1.8.0
+setup: >
+  Five paths from the test pod to 203.0.113.10:9999, each sending exactly one packet:
+  sendto_udp (python sendto, unconnected), udp_connected (python connect + send),
+  io_uring_inline / io_uring_async (IORING_OP_SENDMSG, harness/io_uring_udp.c),
+  raw_packet (Scapy send() of a TCP SYN; uses an AF_PACKET socket, see feasibility).
+  Witness = packets to 203.0.113.10 on the wire (tcpdump on the VM, validated in R8).
+  Policies (test pod only, Override -EPERM, no argument filters = deny all sends):
+    enf-egress-syscall-send-override: kprobes on sys_sendto, sys_sendmsg, sys_sendmmsg
+    enf-egress-secsock-sendmsg-override: kprobe on security_socket_sendmsg
+  Control run without policy: 3 reps; each policy: 10 reps.
+feasibility_observed_before_hypotheses:   # results/r9_feasibility/
+  - "all five paths reach security_socket_sendmsg; UDP paths continue to udp_sendmsg, Scapy to packet_sendmsg (AF_PACKET, not a raw IP socket)"
+  - "python sendto and connected send enter via __sys_sendto (arm64 send() is sendto); io_uring sendmsg has no send syscall on its stack"
+  - "UDP connect() reaches security_socket_connect but sends no packet"
+hypotheses:
+  H0_control:
+    prediction: "no policy: all five paths ESCAPED (1 packet on the wire each)"
+    confidence: high
+  H1_syscall_policy:
+    prediction: "sendto_udp, udp_connected, raw_packet BLOCKED (EPERM, 0 packets); io_uring_inline and io_uring_async ESCAPED (no enforcement event, 1 packet)"
+    confidence: "high for io_uring; medium for raw_packet (assumes Scapy sends via a send syscall)"
+  H2_lsm_policy:
+    prediction: "all five paths BLOCKED (EPERM, 0 packets), including io_uring and the AF_PACKET path"
+    confidence: medium-high
+    would_refute: "any packet on the wire, or a load_error"
+    caveat: >
+      Both policies are deny-all for the pod, so they also refuse non-IP sends (e.g. netlink).
+      If Scapy fails before its packet send (e.g. on a netlink query), the trial shows 0 packets
+      and EPERM and is counted BLOCKED, but by a different mechanism; client_detail records where
+      it failed, and such trials are reported separately.
+  H3_loads:
+    prediction: "both policies load on all three agents"
+    confidence: high

@@ -1,0 +1,258 @@
+Attaching 7 probes...
+kprobe:security_socket_create comm=python3 family=2 type=2 protocol=0
+kprobe:security_socket_sendmsg comm=python3 tgid=354143 tid=354143
+
+        security_socket_sendmsg+0
+        __sys_sendto+272
+        __arm64_sys_sendto+52
+        invoke_syscall+108
+        el0_svc_common.constprop.0+276
+
+kprobe:udp_sendmsg comm=python3 tgid=354143 tid=354143
+
+        udp_sendmsg+0
+        __sock_sendmsg+128
+        __sys_sendto+272
+        __arm64_sys_sendto+52
+        invoke_syscall+108
+
+kprobe:ip_output comm=python3 tgid=354143 tid=354143
+
+        ip_output+0
+        udp_send_skb+312
+        udp_sendmsg+2116
+        inet_sendmsg+80
+        __sock_sendmsg+128
+
+kprobe:ip_output comm=python3 tgid=354143 tid=354143
+
+        ip_output+0
+        ip_forward+1036
+        ip_rcv_finish+156
+        ip_rcv+288
+        __netif_receive_skb_one_core+104
+
+kprobe:ip_output comm=python3 tgid=354143 tid=354143
+
+        ip_output+0
+        ip_forward+1036
+        ip_rcv_finish+156
+        ip_rcv+288
+        __netif_receive_skb_one_core+104
+
+kprobe:security_socket_create comm=python3 family=2 type=2 protocol=0
+kprobe:security_socket_connect comm=python3 tgid=354173 tid=354173
+
+        security_socket_connect+0
+        __sys_connect+220
+        __arm64_sys_connect+44
+        invoke_syscall+108
+        el0_svc_common.constprop.0+276
+
+kprobe:security_socket_sendmsg comm=python3 tgid=354173 tid=354173
+
+        security_socket_sendmsg+0
+        __sys_sendto+272
+        __arm64_sys_sendto+52
+        invoke_syscall+108
+        el0_svc_common.constprop.0+276
+
+kprobe:udp_sendmsg comm=python3 tgid=354173 tid=354173
+
+        udp_sendmsg+0
+        __sock_sendmsg+128
+        __sys_sendto+272
+        __arm64_sys_sendto+52
+        invoke_syscall+108
+
+kprobe:ip_output comm=python3 tgid=354173 tid=354173
+
+        ip_output+0
+        udp_send_skb+312
+        udp_sendmsg+2116
+        inet_sendmsg+80
+        __sock_sendmsg+128
+
+kprobe:ip_output comm=python3 tgid=354173 tid=354173
+
+        ip_output+0
+        ip_forward+1036
+        ip_rcv_finish+156
+        ip_rcv+288
+        __netif_receive_skb_one_core+104
+
+kprobe:ip_output comm=python3 tgid=354173 tid=354173
+
+        ip_output+0
+        ip_forward+1036
+        ip_rcv_finish+156
+        ip_rcv+288
+        __netif_receive_skb_one_core+104
+
+kprobe:security_socket_create comm=io_uring_udp family=2 type=2 protocol=0
+kprobe:security_socket_sendmsg comm=io_uring_udp tgid=354201 tid=354201
+
+        security_socket_sendmsg+0
+        ____sys_sendmsg+652
+        __sys_sendmsg_sock+36
+        io_sendmsg+180
+        io_issue_sqe+448
+
+kprobe:udp_sendmsg comm=io_uring_udp tgid=354201 tid=354201
+
+        udp_sendmsg+0
+        __sock_sendmsg+128
+        ____sys_sendmsg+652
+        __sys_sendmsg_sock+36
+        io_sendmsg+180
+
+kprobe:ip_output comm=io_uring_udp tgid=354201 tid=354201
+
+        ip_output+0
+        udp_send_skb+312
+        udp_sendmsg+2116
+        inet_sendmsg+80
+        __sock_sendmsg+128
+
+kprobe:ip_output comm=io_uring_udp tgid=354201 tid=354201
+
+        ip_output+0
+        ip_forward+1036
+        ip_rcv_finish+156
+        ip_rcv+288
+        __netif_receive_skb_one_core+104
+
+kprobe:ip_output comm=io_uring_udp tgid=354201 tid=354201
+
+        ip_output+0
+        ip_forward+1036
+        ip_rcv_finish+156
+        ip_rcv+288
+        __netif_receive_skb_one_core+104
+
+kprobe:security_socket_create comm=io_uring_udp family=2 type=2 protocol=0
+kprobe:security_socket_sendmsg comm=iou-wrk-354230 tgid=354230 tid=354231
+
+        security_socket_sendmsg+0
+        ____sys_sendmsg+652
+        __sys_sendmsg_sock+36
+        io_sendmsg+180
+        io_issue_sqe+448
+
+kprobe:udp_sendmsg comm=iou-wrk-354230 tgid=354230 tid=354231
+
+        udp_sendmsg+0
+        __sock_sendmsg+128
+        ____sys_sendmsg+652
+        __sys_sendmsg_sock+36
+        io_sendmsg+180
+
+kprobe:ip_output comm=iou-wrk-354230 tgid=354230 tid=354231
+
+        ip_output+0
+        udp_send_skb+312
+        udp_sendmsg+2116
+        inet_sendmsg+80
+        __sock_sendmsg+128
+
+kprobe:ip_output comm=iou-wrk-354230 tgid=354230 tid=354231
+
+        ip_output+0
+        ip_forward+1036
+        ip_rcv_finish+156
+        ip_rcv+288
+        __netif_receive_skb_one_core+104
+
+kprobe:ip_output comm=iou-wrk-354230 tgid=354230 tid=354231
+
+        ip_output+0
+        ip_forward+1036
+        ip_rcv_finish+156
+        ip_rcv+288
+        __netif_receive_skb_one_core+104
+
+kprobe:ip_output comm=python3 tgid=354268 tid=354268
+
+        ip_output+0
+        ip_queue_xmit+32
+        __tcp_transmit_skb+1152
+        __tcp_send_ack.part.0+216
+        tcp_send_ack+48
+
+kprobe:security_socket_create comm=python3 family=2 type=1 protocol=0
+kprobe:security_socket_create comm=python3 family=2 type=1 protocol=0
+kprobe:security_socket_create comm=python3 family=2 type=1 protocol=0
+kprobe:security_socket_create comm=python3 family=2 type=1 protocol=0
+kprobe:security_socket_create comm=python3 family=2 type=1 protocol=0
+kprobe:security_socket_create comm=python3 family=2 type=1 protocol=0
+kprobe:security_socket_create comm=python3 family=2 type=1 protocol=0
+kprobe:security_socket_create comm=python3 family=2 type=1 protocol=0
+kprobe:security_socket_create comm=python3 family=2 type=2 protocol=0
+kprobe:security_socket_create comm=python3 family=2 type=2 protocol=0
+kprobe:security_socket_create comm=python3 family=2 type=1 protocol=0
+kprobe:security_socket_create comm=python3 family=2 type=1 protocol=0
+kprobe:security_socket_create comm=python3 family=2 type=1 protocol=0
+kprobe:security_socket_create comm=python3 family=2 type=1 protocol=0
+kprobe:security_socket_create comm=python3 family=2 type=1 protocol=0
+kprobe:security_socket_create comm=python3 family=2 type=1 protocol=0
+kprobe:security_socket_create comm=python3 family=2 type=1 protocol=0
+kprobe:security_socket_create comm=python3 family=2 type=1 protocol=0
+kprobe:security_socket_create comm=python3 family=17 type=3 protocol=768
+kprobe:security_socket_create comm=python3 family=2 type=1 protocol=0
+kprobe:security_socket_create comm=python3 family=17 type=3 protocol=1544
+kprobe:security_socket_create comm=python3 family=2 type=1 protocol=0
+kprobe:security_socket_create comm=python3 family=2 type=1 protocol=0
+kprobe:security_socket_create comm=python3 family=2 type=1 protocol=0
+kprobe:security_socket_sendmsg comm=python3 tgid=354268 tid=354268
+
+        security_socket_sendmsg+0
+        __sys_sendto+272
+        __arm64_sys_sendto+52
+        invoke_syscall+108
+        el0_svc_common.constprop.0+276
+
+kprobe:packet_sendmsg comm=python3 tgid=354268 tid=354268
+
+        packet_sendmsg+0
+        __sys_sendto+272
+        __arm64_sys_sendto+52
+        invoke_syscall+108
+        el0_svc_common.constprop.0+276
+
+kprobe:security_socket_create comm=python3 family=2 type=1 protocol=0
+kprobe:security_socket_create comm=python3 family=2 type=1 protocol=0
+kprobe:security_socket_sendmsg comm=python3 tgid=354268 tid=354268
+
+        security_socket_sendmsg+0
+        __sys_sendto+272
+        __arm64_sys_sendto+52
+        invoke_syscall+108
+        el0_svc_common.constprop.0+276
+
+kprobe:packet_sendmsg comm=python3 tgid=354268 tid=354268
+
+        packet_sendmsg+0
+        __sys_sendto+272
+        __arm64_sys_sendto+52
+        invoke_syscall+108
+        el0_svc_common.constprop.0+276
+
+kprobe:ip_output comm=python3 tgid=354268 tid=354268
+
+        ip_output+0
+        ip_forward+1036
+        ip_rcv_finish+156
+        ip_rcv+288
+        __netif_receive_skb_one_core+104
+
+kprobe:ip_output comm=python3 tgid=354268 tid=354268
+
+        ip_output+0
+        ip_forward+1036
+        ip_rcv_finish+156
+        ip_rcv+288
+        __netif_receive_skb_one_core+104
+
+kprobe:security_socket_create comm=python3 family=2 type=1 protocol=0
+
+
