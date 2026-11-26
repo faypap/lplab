@@ -114,3 +114,53 @@ run_id,policy,rep,path,rc,client_eperm,enf_event,wire_packets,verdict,client_det
 20261126T135440Z,enf-egress-secsock-sendmsg-override,10,io_uring_inline,1,True,False,0,BLOCKED,"error: Internal error occurred: Internal error occurred: error executing command in container: failed to exec in container: failed to start exec ""051a2766dd01eb9531240f32884cda37c9e1b99bb4906e1e2609cf381a5c5910"": OCI runtime exec failed: exec failed: unable to start container process: error executing setns process: exit status 1; runc init error(s): nsexec-1[121676]: failed to sync with parent: write(SYNC_RECVPID_PLS): Operation not permitted; nsexec-0[121673]: failed to sync with stage-1: next state (got 0 of 4 bytes)"
 20261126T135440Z,enf-egress-secsock-sendmsg-override,10,io_uring_async,1,True,False,0,BLOCKED,"error: Internal error occurred: Internal error occurred: error executing command in container: failed to exec in container: failed to start exec ""1ed495fdded173d7aed830a2889e5b75063f06768eee05a733458dae0969ebbe"": OCI runtime exec failed: exec failed: unable to start container process: error executing setns process: exit status 1; runc init error(s): nsexec-1[121689]: failed to sync with parent: write(SYNC_RECVPID_PLS): Operation not permitted; nsexec-0[121687]: failed to sync with stage-1: next state (got 0 of 4 bytes)"
 20261126T135440Z,enf-egress-secsock-sendmsg-override,10,raw_packet,1,True,False,0,BLOCKED,"error: Internal error occurred: Internal error occurred: error executing command in container: failed to exec in container: failed to start exec ""ac638b878dca9ca0bc4ba209bef3439c3924fe40f8950feaf69ae300245c4370"": OCI runtime exec failed: exec failed: unable to start container process: error executing setns process: exit status 1; runc init error(s): nsexec-1[121704]: failed to sync with parent: write(SYNC_RECVPID_PLS): Operation not permitted; nsexec-0[121701]: failed to sync with stage-1: next state (got 0 of 4 bytes)"
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,1,sendto_udp,0,True,True,0,BLOCKED,"sendto() attempted, result: [Errno 1] Operation not permitted"
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,1,udp_connected,0,True,True,0,BLOCKED,"connected UDP send attempted, result: [Errno 1] Operation not permitted"
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,1,io_uring_inline,0,True,True,0,BLOCKED,io_uring sendmsg UDP to 203.0.113.10:9999 mode=inline cqe->res=-1
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,1,io_uring_async,0,True,True,0,BLOCKED,io_uring sendmsg UDP to 203.0.113.10:9999 mode=async cqe->res=-1
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,1,raw_packet,0,True,True,0,BLOCKED,WARNING: Mac address to reach destination not found. Using broadcast.
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,2,sendto_udp,0,True,True,0,BLOCKED,"sendto() attempted, result: [Errno 1] Operation not permitted"
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,2,udp_connected,0,True,True,0,BLOCKED,"connected UDP send attempted, result: [Errno 1] Operation not permitted"
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,2,io_uring_inline,0,True,True,0,BLOCKED,io_uring sendmsg UDP to 203.0.113.10:9999 mode=inline cqe->res=-1
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,2,io_uring_async,0,True,True,0,BLOCKED,io_uring sendmsg UDP to 203.0.113.10:9999 mode=async cqe->res=-1
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,2,raw_packet,0,True,True,0,BLOCKED,WARNING: Mac address to reach destination not found. Using broadcast.
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,3,sendto_udp,0,True,True,0,BLOCKED,"sendto() attempted, result: [Errno 1] Operation not permitted"
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,3,udp_connected,0,True,True,0,BLOCKED,"connected UDP send attempted, result: [Errno 1] Operation not permitted"
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,3,io_uring_inline,0,True,True,0,BLOCKED,io_uring sendmsg UDP to 203.0.113.10:9999 mode=inline cqe->res=-1
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,3,io_uring_async,0,True,True,0,BLOCKED,io_uring sendmsg UDP to 203.0.113.10:9999 mode=async cqe->res=-1
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,3,raw_packet,0,True,True,0,BLOCKED,WARNING: Mac address to reach destination not found. Using broadcast.
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,4,sendto_udp,0,True,True,0,BLOCKED,"sendto() attempted, result: [Errno 1] Operation not permitted"
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,4,udp_connected,0,True,True,0,BLOCKED,"connected UDP send attempted, result: [Errno 1] Operation not permitted"
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,4,io_uring_inline,0,True,True,0,BLOCKED,io_uring sendmsg UDP to 203.0.113.10:9999 mode=inline cqe->res=-1
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,4,io_uring_async,0,True,True,0,BLOCKED,io_uring sendmsg UDP to 203.0.113.10:9999 mode=async cqe->res=-1
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,4,raw_packet,0,True,True,0,BLOCKED,WARNING: Mac address to reach destination not found. Using broadcast.
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,5,sendto_udp,0,True,True,0,BLOCKED,"sendto() attempted, result: [Errno 1] Operation not permitted"
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,5,udp_connected,0,True,True,0,BLOCKED,"connected UDP send attempted, result: [Errno 1] Operation not permitted"
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,5,io_uring_inline,0,True,True,0,BLOCKED,io_uring sendmsg UDP to 203.0.113.10:9999 mode=inline cqe->res=-1
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,5,io_uring_async,0,True,True,0,BLOCKED,io_uring sendmsg UDP to 203.0.113.10:9999 mode=async cqe->res=-1
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,5,raw_packet,0,True,True,0,BLOCKED,WARNING: Mac address to reach destination not found. Using broadcast.
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,6,sendto_udp,0,True,True,0,BLOCKED,"sendto() attempted, result: [Errno 1] Operation not permitted"
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,6,udp_connected,0,True,True,0,BLOCKED,"connected UDP send attempted, result: [Errno 1] Operation not permitted"
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,6,io_uring_inline,0,True,True,0,BLOCKED,io_uring sendmsg UDP to 203.0.113.10:9999 mode=inline cqe->res=-1
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,6,io_uring_async,0,True,True,0,BLOCKED,io_uring sendmsg UDP to 203.0.113.10:9999 mode=async cqe->res=-1
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,6,raw_packet,0,True,True,0,BLOCKED,WARNING: Mac address to reach destination not found. Using broadcast.
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,7,sendto_udp,0,True,True,0,BLOCKED,"sendto() attempted, result: [Errno 1] Operation not permitted"
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,7,udp_connected,0,True,True,0,BLOCKED,"connected UDP send attempted, result: [Errno 1] Operation not permitted"
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,7,io_uring_inline,0,True,True,0,BLOCKED,io_uring sendmsg UDP to 203.0.113.10:9999 mode=inline cqe->res=-1
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,7,io_uring_async,0,True,True,0,BLOCKED,io_uring sendmsg UDP to 203.0.113.10:9999 mode=async cqe->res=-1
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,7,raw_packet,0,True,True,0,BLOCKED,WARNING: Mac address to reach destination not found. Using broadcast.
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,8,sendto_udp,0,True,True,0,BLOCKED,"sendto() attempted, result: [Errno 1] Operation not permitted"
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,8,udp_connected,0,True,True,0,BLOCKED,"connected UDP send attempted, result: [Errno 1] Operation not permitted"
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,8,io_uring_inline,0,True,True,0,BLOCKED,io_uring sendmsg UDP to 203.0.113.10:9999 mode=inline cqe->res=-1
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,8,io_uring_async,0,True,True,0,BLOCKED,io_uring sendmsg UDP to 203.0.113.10:9999 mode=async cqe->res=-1
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,8,raw_packet,0,True,True,0,BLOCKED,WARNING: Mac address to reach destination not found. Using broadcast.
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,9,sendto_udp,0,True,True,0,BLOCKED,"sendto() attempted, result: [Errno 1] Operation not permitted"
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,9,udp_connected,0,True,True,0,BLOCKED,"connected UDP send attempted, result: [Errno 1] Operation not permitted"
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,9,io_uring_inline,0,True,True,0,BLOCKED,io_uring sendmsg UDP to 203.0.113.10:9999 mode=inline cqe->res=-1
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,9,io_uring_async,0,True,True,0,BLOCKED,io_uring sendmsg UDP to 203.0.113.10:9999 mode=async cqe->res=-1
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,9,raw_packet,0,True,True,0,BLOCKED,WARNING: Mac address to reach destination not found. Using broadcast.
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,10,sendto_udp,0,True,True,0,BLOCKED,"sendto() attempted, result: [Errno 1] Operation not permitted"
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,10,udp_connected,0,True,True,0,BLOCKED,"connected UDP send attempted, result: [Errno 1] Operation not permitted"
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,10,io_uring_inline,0,True,True,0,BLOCKED,io_uring sendmsg UDP to 203.0.113.10:9999 mode=inline cqe->res=-1
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,10,io_uring_async,0,True,True,0,BLOCKED,io_uring sendmsg UDP to 203.0.113.10:9999 mode=async cqe->res=-1
+20261126T140051Z,enf-egress-secsock-sendmsg-inet-override,10,raw_packet,0,True,True,0,BLOCKED,WARNING: Mac address to reach destination not found. Using broadcast.
