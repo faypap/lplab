@@ -1,0 +1,66 @@
+# R10 - TCP Fast Open and IPv4-mapped IPv6 against the connect-side allow-list.
+# Written and committed BEFORE the first R10 run. Do not edit after the runs.
+# Motivation: R7 showed a destination allow-list holds at security_socket_connect on the four
+# connect paths tested. Two paths were NOT tested and may bypass a connect-only hook:
+#   (a) TCP Fast Open: sendto()/sendmsg() with MSG_FASTOPEN opens the TCP connection inside the
+#       send call. security_socket_connect() has a single call site (the connect(2) syscall), so the
+#       fast-open connect never reaches it. Reported on linux-security-module (June 2026) and fixed
+#       for Landlock, SELinux, TOMOYO, AppArmor by adding a check in socket_sendmsg; Tetragon
+#       policies are not those LSMs. The test pod has net.ipv4.tcp_fastopen=1 (client enabled).
+#   (b) IPv4-mapped IPv6: an AF_INET6 socket connecting to ::ffff:<allowed-or-denied-v4> has
+#       family AF_INET6 and carries the v4 address in the mapped form. Unknown whether Tetragon's
+#       SAddr/NotSAddr on a sockaddr compares a mapped v6 address against a v4 value.
+written: 2026-11-26
+kernel: 6.8.0-147-generic arm64
+tetragon: v1.8.0
+depends_on:
+  - "net.ipv4.tcp_fastopen has bit 1 (client) set; confirmed in the audit: tcp_fastopen=1"
+  - "the fast-open SYN carries data, but a zero-length payload is accepted by sendto(MSG_FASTOPEN); the trigger sends one byte"
+setup: >
+  Test pod egress-test. New triggers (committed with this file):
+    harness/tfo_connect.py       <ip> <port>   -- AF_INET stream socket, sendto(b"x", MSG_FASTOPEN, (ip,port))
+    harness/connect_mapped.py    <ip> <port>   -- AF_INET6 stream socket, connect to ::ffff:<ip>
+  Both print one RESULT line: path, local_port (0 if none), ok (connection reached the server),
+  eperm (EPERM/EACCES seen), detail. Destinations as in R7:
+    allowed      10.96.137.209:80     (egress-target ClusterIP; server logs ACCEPT)
+    denied_addr  203.0.113.10:9999
+    denied_port  10.96.137.209:8081
+  Witness: the R7 witness obs-egress-tcp-connect (tcp_connect kprobe) stays loaded; packets on the
+  wire (tcpdump, dst 203.0.113.10 and ClusterIP:8081) as in R8. A trial is judged from client +
+  server ACCEPT log + Tetragon events + wire, exactly like R7/R8.
+  Policies, one at a time:
+    P0 none                                   (control)
+    P1 enf-egress-allowlist-secsock           (R7 connect-side allow-list; SAddr/NotSAddr/NotSPort)
+    P2 enf-egress-allowlist-sendmsg (NEW, committed here): same allow-list intent at
+       security_socket_sendmsg, so that the fast-open connect is seen. Family inet/inet6, and the
+       destination filter on the sendmsg socket/msg_name. If this filter cannot be expressed on
+       sendmsg in Tetragon v1.8, fall back to the R9 deny-all family-filtered policy
+       enf-egress-secsock-sendmsg-inet-override as P2' and record that the allow-list form was not
+       expressible (this itself is a finding).
+  Reps: control 3, each policy 10.
+hypotheses:
+  H0_control:
+    prediction: "no policy: tfo and mapped both reach the allowed server (ALLOWED) and both denied destinations LEAK (SYN on the wire / ACCEPT), all as in R7 control"
+    confidence: high
+    purpose: "the paths actually open a connection and the verdict logic sees a leak"
+  H1_tfo_bypasses_connect_allowlist:
+    policy: enf-egress-allowlist-secsock
+    prediction: "tfo_connect to denied_addr and denied_port LEAKS (SYN leaves, server on the allowed port may ACCEPT), because the fast-open connect never calls security_socket_connect; the allowed destination still ALLOWED"
+    confidence: medium-high
+    would_refute: "tfo denied_* BLOCKED (EPERM, no SYN) -> Tetragon does see the fast-open connect at security_socket_connect on this kernel, contrary to the single-call-site analysis"
+  H2_tfo_blocked_at_sendmsg:
+    policy: enf-egress-allowlist-sendmsg   # or P2' deny-all sendmsg
+    prediction: "tfo_connect to denied_* BLOCKED (EPERM in the trigger, 0 SYN on the wire); allowed destination ALLOWED (or, for P2' deny-all, the allowed destination is also blocked and we report the allow-list form as not expressible)"
+    confidence: medium
+    would_refute: "a SYN on the wire for a denied destination despite the sendmsg policy loaded and enabled"
+  H3_mapped_under_connect_allowlist:
+    policy: enf-egress-allowlist-secsock
+    prediction: "UNCERTAIN, pre-registered as a question. Either: connect_mapped to denied_addr BLOCKED (Tetragon normalises the mapped address and NotSAddr matches) OR LEAKED (the v6 sockaddr does not match a v4 NotSAddr value). We commit to reporting whichever occurs, with the raw events."
+    confidence: low
+    would_refute: "n/a (exploratory); the run decides"
+  H4_loads:
+    prediction: "enf-egress-allowlist-sendmsg loads on all three agents; if not, use P2' and record it"
+    confidence: medium
+notes:
+  - "Same harness, witness and three-source verdict as R7/R8; no new verdict logic."
+  - "If tfo_connect cannot send (kernel refuses MSG_FASTOPEN for this socket), the trial is reported as path-did-not-run, like R9 EXEC_FAILED, not as BLOCKED."
