@@ -1,0 +1,11 @@
+# 2026-11-26T12:38:14Z peer check; boutique scaled to 0, frontend svc has no endpoints
+=== io_uring inline -> ClusterIP without endpoints, 20x ===
+     13 cqe->res=-111 peer=none so_error=0
+      7 cqe->res=0 peer=none so_error=111
+=== io_uring async -> ClusterIP without endpoints, 20x ===
+     18 cqe->res=-111 peer=none so_error=0
+      2 cqe->res=0 peer=none so_error=111
+=== io_uring inline -> closed local port, 10x ===
+     10 cqe->res=-111 peer=none so_error=0
+=== io_uring inline -> live listener 127.0.0.1:15000 (positive control), 10x ===
+     10 cqe->res=0 peer=connected so_error=0

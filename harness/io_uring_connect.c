@@ -77,8 +77,20 @@ int main(int argc, char **argv) {
         printf("io_uring connect to %s:%d issued (no connect syscall), cqe->res=%d\n",
                argv[1], port, res);
     else
-        printf("io_uring connect to %s:%d issued (no connect syscall), mode=%s, cqe->res=%d\n",
-               argv[1], port, mode, res);
+    {
+        // Ground-truth check (mode only): is the socket really connected?
+        // getpeername() succeeds only on a connected socket; SO_ERROR shows a
+        // pending socket error. Added after cqe->res=0 was observed for refused
+        // connections (results/r7_feasibility/).
+        struct sockaddr_in peer;
+        socklen_t plen = sizeof(peer);
+        int connected = getpeername(fd, (struct sockaddr *)&peer, &plen) == 0;
+        int so_err = 0;
+        socklen_t elen = sizeof(so_err);
+        getsockopt(fd, SOL_SOCKET, SO_ERROR, &so_err, &elen);
+        printf("io_uring connect to %s:%d issued (no connect syscall), mode=%s, cqe->res=%d peer=%s so_error=%d\n",
+               argv[1], port, mode, res, connected ? "connected" : "none", so_err);
+    }
     close(fd);
     return 0;
 }

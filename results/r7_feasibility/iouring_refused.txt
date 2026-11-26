@@ -1,0 +1,13 @@
+=== io_uring inline -> ClusterIP without endpoints (10.96.159.222:80), 20x ===
+     13 cqe->res=-111
+      7 cqe->res=0
+=== io_uring inline -> closed local port (127.0.0.1:1), 20x ===
+     20 cqe->res=-111
+=== io_uring async -> ClusterIP without endpoints (10.96.159.222:80), 20x ===
+     18 cqe->res=-111
+      2 cqe->res=0
+=== io_uring async -> closed local port (127.0.0.1:1), 20x ===
+     20 cqe->res=-111
+=== python connect() -> both, 10x each ===
+     10 connect() attempted, result: [Errno 111] Connection refused
+     10 connect() attempted, result: [Errno 111] Connection refused
