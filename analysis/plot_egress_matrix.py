@@ -59,6 +59,16 @@ def counts(verdicts):
     return (v.value_counts().to_dict(), len(v)) if len(v) else None
 
 
+def drop_invalid(df, results_dir):
+    """Drop the runs listed in results/INVALID_RUNS.txt (first column = run_id)."""
+    import pathlib
+    f = pathlib.Path(results_dir) / "INVALID_RUNS.txt"
+    if not f.exists():
+        return df
+    bad = {l.split()[0] for l in f.read_text().splitlines() if l.strip() and not l.startswith("#")}
+    return df[~df["run_id"].isin(bad)]
+
+
 def latest(df, policy):
     sub = df[df["policy"] == policy]
     if sub.empty:
@@ -69,6 +79,7 @@ def latest(df, policy):
 def connect_cells(rd, exp, policy):
     if exp == "r7":
         df = pd.read_csv(rd / "r7_allowlist.csv", dtype={"run_id": str})
+        df = drop_invalid(df, rd)
         run = latest(df, policy)
         allowed = None
         cells = {}
@@ -93,6 +104,7 @@ def connect_cells(rd, exp, policy):
 
 def send_cells(rd, policy):
     df = pd.read_csv(rd / "r9_udp.csv", dtype={"run_id": str})
+    df = drop_invalid(df, rd)
     run = latest(df, policy)
     return {col: (counts(run[run["path"] == col]["verdict"]) if run is not None else None)
             for col, _ in SEND_COLS}

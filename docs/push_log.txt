@@ -1,0 +1,72 @@
+# Push evidence for the pre-registration claims, collected 2026-11-26T15:30:52Z
+# Committer dates are local and self-reported; the GitHub activity below is server-side.
+## GitHub repository activity (gh api repos/faypap/lplab/activity)
+2026-11-26T14:17:56Z push refs/heads/main 46f3d3d..fcabde2
+2026-11-26T14:11:59Z push refs/heads/main 279da40..46f3d3d
+2026-11-26T14:09:16Z push refs/heads/main 21c1210..279da40
+2026-11-26T14:04:05Z push refs/heads/main 74022b5..21c1210
+2026-11-26T14:00:51Z push refs/heads/main ce061a2..74022b5
+2026-11-26T13:58:19Z push refs/heads/main c3912c8..ce061a2
+2026-11-26T13:53:09Z push refs/heads/main 3515ccf..c3912c8
+2026-11-26T13:36:20Z push refs/heads/main 68cc248..3515ccf
+2026-11-26T13:21:46Z push refs/heads/main bf461f4..68cc248
+2026-11-26T13:12:32Z push refs/heads/main 2395544..bf461f4
+2026-11-26T13:08:29Z push refs/heads/main 6494ca9..2395544
+2026-11-26T12:55:16Z push refs/heads/main 2823a0a..6494ca9
+2026-11-26T12:43:19Z push refs/heads/main 08551b7..2823a0a
+2026-11-26T12:15:52Z push refs/heads/main 9c38997..08551b7
+2026-11-25T19:39:26Z push refs/heads/main 84d42e2..9c38997
+2026-11-25T19:33:44Z push refs/heads/main e4c86b8..84d42e2
+2026-11-25T19:25:39Z push refs/heads/main 72a227e..e4c86b8
+2026-11-25T18:17:27Z push refs/heads/main 42050dd..72a227e
+2026-11-25T17:51:26Z push refs/heads/main 94700f9..42050dd
+2026-11-25T12:41:29Z push refs/heads/main 8f5e9fd..94700f9
+2026-11-25T12:39:10Z push refs/heads/main 67fd7ff..8f5e9fd
+2026-11-25T12:04:12Z push refs/heads/main 73ed65c..67fd7ff
+2026-11-25T11:56:53Z push refs/heads/main 2121876..73ed65c
+2026-11-25T11:52:18Z push refs/heads/main d56a694..2121876
+2026-11-25T11:29:06Z push refs/heads/main c2a313e..d56a694
+2026-11-25T11:11:32Z push refs/heads/main 51a36b7..c2a313e
+2026-11-24T22:26:37Z push refs/heads/main e0d61ea..51a36b7
+2026-11-24T22:14:49Z push refs/heads/main 9914b34..e0d61ea
+2026-11-24T21:45:21Z push refs/heads/main dc9a83a..9914b34
+2026-11-24T21:05:33Z push refs/heads/main b6cdfcb..dc9a83a
+2026-11-24T19:48:54Z push refs/heads/main da1ef58..b6cdfcb
+2026-11-24T16:56:29Z push refs/heads/main be4bae3..da1ef58
+2026-11-24T16:44:58Z push refs/heads/main 8282bfc..be4bae3
+2026-11-23T18:37:37Z branch_creation refs/heads/main 0000000..8282bfc
+## local reflog of refs/remotes/origin/main
+fcabde2 refs/remotes/origin/main@{2026-11-26 16:17:57 +0200}: update by push
+46f3d3d refs/remotes/origin/main@{2026-11-26 16:11:59 +0200}: update by push
+279da40 refs/remotes/origin/main@{2026-11-26 16:09:16 +0200}: update by push
+21c1210 refs/remotes/origin/main@{2026-11-26 16:04:06 +0200}: update by push
+74022b5 refs/remotes/origin/main@{2026-11-26 16:00:51 +0200}: update by push
+ce061a2 refs/remotes/origin/main@{2026-11-26 15:58:19 +0200}: update by push
+c3912c8 refs/remotes/origin/main@{2026-11-26 15:53:09 +0200}: update by push
+3515ccf refs/remotes/origin/main@{2026-11-26 15:36:21 +0200}: update by push
+68cc248 refs/remotes/origin/main@{2026-11-26 15:21:46 +0200}: update by push
+bf461f4 refs/remotes/origin/main@{2026-11-26 15:12:33 +0200}: update by push
+2395544 refs/remotes/origin/main@{2026-11-26 15:08:30 +0200}: update by push
+6494ca9 refs/remotes/origin/main@{2026-11-26 14:55:16 +0200}: update by push
+2823a0a refs/remotes/origin/main@{2026-11-26 14:43:19 +0200}: update by push
+08551b7 refs/remotes/origin/main@{2026-11-26 14:15:53 +0200}: update by push
+9c38997 refs/remotes/origin/main@{2026-11-26 14:15:51 +0200}: fetch -q: fast-forward
+84d42e2 refs/remotes/origin/main@{2026-11-25 21:33:44 +0200}: update by push
+e4c86b8 refs/remotes/origin/main@{2026-11-25 21:25:39 +0200}: update by push
+72a227e refs/remotes/origin/main@{2026-11-25 20:17:27 +0200}: update by push
+42050dd refs/remotes/origin/main@{2026-11-25 19:51:27 +0200}: update by push
+94700f9 refs/remotes/origin/main@{2026-11-25 14:41:29 +0200}: update by push
+8f5e9fd refs/remotes/origin/main@{2026-11-25 14:39:11 +0200}: update by push
+67fd7ff refs/remotes/origin/main@{2026-11-25 14:04:12 +0200}: update by push
+73ed65c refs/remotes/origin/main@{2026-11-25 13:56:53 +0200}: update by push
+2121876 refs/remotes/origin/main@{2026-11-25 13:52:19 +0200}: update by push
+d56a694 refs/remotes/origin/main@{2026-11-25 13:29:06 +0200}: update by push
+c2a313e refs/remotes/origin/main@{2026-11-25 13:11:33 +0200}: update by push
+51a36b7 refs/remotes/origin/main@{2026-11-25 00:26:38 +0200}: update by push
+e0d61ea refs/remotes/origin/main@{2026-11-25 00:14:49 +0200}: update by push
+9914b34 refs/remotes/origin/main@{2026-11-24 23:45:22 +0200}: update by push
+dc9a83a refs/remotes/origin/main@{2026-11-24 23:05:33 +0200}: update by push
+b6cdfcb refs/remotes/origin/main@{2026-11-24 21:48:55 +0200}: update by push
+da1ef58 refs/remotes/origin/main@{2026-11-24 18:56:30 +0200}: update by push
+be4bae3 refs/remotes/origin/main@{2026-11-24 18:44:58 +0200}: update by push
+8282bfc refs/remotes/origin/main@{2026-11-23 20:37:37 +0200}: update by push

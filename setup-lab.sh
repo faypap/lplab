@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # =============================================================================
-# setup-lab.sh — Least-privilege policy lab (Kubernetes + Tetragon)
+# setup-lab.sh: lab environment for lplab (kind + Tetragon; Online Boutique is optional)
 #
 # Run INSIDE the Ubuntu Server 24.04 LTS (arm64) VM, as a normal user with sudo:
 #     chmod +x setup-lab.sh
 #     ./setup-lab.sh                # kind (3 nodes) + Tetragon + Online Boutique
-#     ./setup-lab.sh --with-cilium  # same, but Cilium CNI + Hubble (for project 2)
+#     ./setup-lab.sh --with-cilium  # same, but Cilium CNI + Hubble (not used by lplab)
 #
 # Safe to re-run: every step checks whether it is already done.
 # =============================================================================
@@ -198,7 +198,7 @@ fi
 # -----------------------------------------------------------------------------
 log "Tetragon"
 if ! helm status tetragon -n kube-system >/dev/null 2>&1; then
-  helm install tetragon cilium/tetragon -n kube-system \
+  helm install tetragon cilium/tetragon --version 1.8.0 -n kube-system \
     --set tetragon.hostProcPath=/procHost
 fi
 kubectl rollout status -n kube-system ds/tetragon --timeout=300s

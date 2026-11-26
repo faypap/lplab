@@ -1,0 +1,3 @@
+# Runs whose verdicts must not be used. Columns: run_id  experiment  reason.
+# Raw data stays in place as evidence; details in results/<exp>_events/<run_id>/INVALID.md.
+20261126T135440Z  R9  kubectl exec failed in every trial (deny-all on security_socket_sendmsg); no trigger ran; the CSV verdicts BLOCKED are wrong

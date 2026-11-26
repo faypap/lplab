@@ -65,6 +65,10 @@ def load_trials(run_dir):
 
 
 def main():
+    import sys as _sys
+    if len(_sys.argv) < 2 or _sys.argv[1] in ("-h", "--help"):
+        print(__doc__)
+        return
     run_dir = Path(sys.argv[1])
     syns = load_syns(run_dir / "capture.txt")
     trials = load_trials(run_dir)
