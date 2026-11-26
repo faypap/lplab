@@ -1,0 +1,27 @@
+# 2026-11-26T12:51:01Z no-policy baseline to egress-target 10.96.137.209:80
+connect_tcp : OK connect() to 10.96.137.209:80 local=39400
+io_uring inline: cqe->res=0 peer=connected so_error=0 local=39404
+io_uring async: cqe->res=0 peer=connected so_error=0 local=39416
+io_uring sqpoll: cqe->res=0 peer=connected so_error=0 local=39430
+connect_tcp : OK connect() to 10.96.137.209:80 local=39434
+io_uring inline: cqe->res=0 peer=connected so_error=0 local=39448
+io_uring async: cqe->res=0 peer=connected so_error=0 local=39456
+io_uring sqpoll: cqe->res=0 peer=connected so_error=0 local=39460
+connect_tcp : OK connect() to 10.96.137.209:80 local=39466
+io_uring inline: cqe->res=0 peer=connected so_error=0 local=39482
+io_uring async: cqe->res=0 peer=connected so_error=0 local=39492
+io_uring sqpoll: cqe->res=0 peer=connected so_error=0 local=39506
+--- target log (last 13 lines) ---
+2026-11-26T12:51:00.256+00:00 ACCEPT 10.244.2.14:39392
+2026-11-26T12:51:01.392+00:00 ACCEPT 10.244.2.14:39400
+2026-11-26T12:51:01.431+00:00 ACCEPT 10.244.2.14:39404
+2026-11-26T12:51:01.469+00:00 ACCEPT 10.244.2.14:39416
+2026-11-26T12:51:01.506+00:00 ACCEPT 10.244.2.14:39430
+2026-11-26T12:51:01.550+00:00 ACCEPT 10.244.2.14:39434
+2026-11-26T12:51:01.590+00:00 ACCEPT 10.244.2.14:39448
+2026-11-26T12:51:01.627+00:00 ACCEPT 10.244.2.14:39456
+2026-11-26T12:51:01.663+00:00 ACCEPT 10.244.2.14:39460
+2026-11-26T12:51:01.707+00:00 ACCEPT 10.244.2.14:39466
+2026-11-26T12:51:01.745+00:00 ACCEPT 10.244.2.14:39482
+2026-11-26T12:51:01.781+00:00 ACCEPT 10.244.2.14:39492
+2026-11-26T12:51:01.818+00:00 ACCEPT 10.244.2.14:39506

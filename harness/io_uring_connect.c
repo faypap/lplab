@@ -88,8 +88,11 @@ int main(int argc, char **argv) {
         int so_err = 0;
         socklen_t elen = sizeof(so_err);
         getsockopt(fd, SOL_SOCKET, SO_ERROR, &so_err, &elen);
-        printf("io_uring connect to %s:%d issued (no connect syscall), mode=%s, cqe->res=%d peer=%s so_error=%d\n",
-               argv[1], port, mode, res, connected ? "connected" : "none", so_err);
+        struct sockaddr_in local;
+        socklen_t llen = sizeof(local);
+        int lport = getsockname(fd, (struct sockaddr *)&local, &llen) == 0 ? ntohs(local.sin_port) : -1;
+        printf("io_uring connect to %s:%d issued (no connect syscall), mode=%s, cqe->res=%d peer=%s so_error=%d local=%d\n",
+               argv[1], port, mode, res, connected ? "connected" : "none", so_err, lport);
     }
     close(fd);
     return 0;

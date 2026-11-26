@@ -14,7 +14,7 @@ def main():
     except OSError as e:
         print(f"connect() attempted, result: {e}")
     else:
-        print(f"OK connect() to {ip}:{port}")
+        print(f"OK connect() to {ip}:{port} local={s.getsockname()[1]}")
     finally:
         s.close()
     return 0

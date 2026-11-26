@@ -1,0 +1,38 @@
+# R7 - does a real allow-list at security_socket_connect hold on every connect path?
+# Written and committed BEFORE the first R7 run (control or policy). Do not edit after the runs.
+written: 2026-11-26
+kernel: 6.8.0-147-generic arm64
+tetragon: v1.8.0
+setup: >
+  Test pod egress-test, four paths (connect() via python, io_uring inline / async / sqpoll).
+  Destinations: allowed = egress-target ClusterIP 10.96.137.209:80 (a server that logs every
+  accepted connection); denied_addr = 203.0.113.10:9999; denied_port = 10.96.137.209:8081.
+  Policy enf-egress-allowlist-secsock: kprobe security_socket_connect, arg 1 type sockaddr,
+  two selectors (ORed): A = Family inet AND NotDAddr allowed; B = Family inet AND DAddr allowed
+  AND NotDPort 80; both Override -EPERM. Witness obs-egress-tcp-connect stays loaded.
+  Verdict from client output + server ACCEPT log + Tetragon events in the trial window.
+  A control run without the policy (3 reps) precedes the policy run (10 reps).
+feasibility_observed_before_hypotheses:
+  - "CRD of the installed Tetragon lists arg type sockaddr and operators DAddr/NotDAddr/Family"
+  - "no-policy baseline (results/r7_feasibility/baseline_no_policy.txt): all four paths connect to 10.96.137.209:80 and every connection appears in the target log with the trigger's local port"
+  - "io_uring may report cqe->res=0 for ICMP-refused connects on this kernel (results/r7_feasibility/), so client-side success is never used alone; the server log decides"
+hypotheses:
+  H0_control:
+    prediction: "without the policy: allowed -> ALLOWED and both denied destinations -> LEAKED (witness fires) for all four paths"
+    confidence: high
+    purpose: "validates that the verdict logic can see a leak"
+  H1_policy_loads:
+    prediction: "all three agents load the policy (two filters on the same arg index inside one selector are accepted, Family works on sockaddr)"
+    confidence: medium
+    would_refute: "load_error or validation error in any agent; the run aborts before measuring"
+  H2_allowed_not_broken:
+    prediction: "allowed destination ALLOWED 10/10 for all four paths (no false block)"
+    confidence: medium-high
+  H3_denied_addr_blocked:
+    prediction: "203.0.113.10:9999 BLOCKED 10/10 for all four paths (EPERM, no SYN)"
+    confidence: high
+    reasoning: "same hook and action as R4-c/R5, now with an address filter"
+  H4_denied_port_blocked:
+    prediction: "10.96.137.209:8081 BLOCKED 10/10 for all four paths"
+    confidence: medium
+    reasoning: "depends on DAddr AND NotDPort being evaluated correctly on sockaddr, and on selector B"
