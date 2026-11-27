@@ -1,0 +1,18 @@
+# target pod provenance (R7), written by setup-target.sh
+mode: provenance-only (pod not re-created; target_server.py verified against harness/)
+date_utc: 2026-11-27T17:36:17Z
+pod_created: 2026-11-26T12:50:48Z
+container_started: 2026-11-26T12:50:49Z
+node: lplab-worker
+image_id: docker.io/library/ubuntu@sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b
+service_clusterip: 10.96.137.209:80
+target_pod_ip: 10.244.1.8:8080
+python: Python 3.12.3
+## packages
+python3-minimal=3.12.3-0ubuntu2.1
+python3.12-minimal=3.12.3-1ubuntu0.17
+## /root sha256
+35145e99d07b9cfcb85a6c15982aa764a3a08041f633c9cd02b10b8ff48a0f5f  /root/target_server.py
+## server process
+    PID COMMAND
+   1868 python3 /root/target_server.py 8080

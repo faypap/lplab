@@ -482,10 +482,12 @@ policy, excluding the runs listed in [`results/INVALID_RUNS.txt`](results/INVALI
   counted those failed trials as blocked. That run is marked invalid, and `run-udp.py` now runs an
   exec preflight and has an `EXEC_FAILED` verdict. Invalid runs are listed in
   [`results/INVALID_RUNS.txt`](results/INVALID_RUNS.txt).
-- **Test pod history.** R1 to R3 ran in an earlier pod; R4 to R9 ran in the pod that
+- **Test pod history.** R1 to R3 ran in an earlier pod; R4 to R10 ran in the pod that
   `setup-testpod.sh` created on 2026-11-25 at 11:21 UTC, re-provisioned in place when a trigger
-  changed. The current `results/testpod_provenance.txt` (written after R9) matches the trigger
-  sources used by R7 to R9; the versions for R4 and R5 are in git history (`d56a694`, `84d42e2`).
+  changed. The current `results/testpod_provenance.txt` was re-recorded after R10 with
+  `setup-testpod.sh --provenance-only` (every file verified against the repo) and matches the
+  trigger sources used by R7 to R10; the versions for R4 and R5 are in git history (`d56a694`,
+  `84d42e2`). The R7 target pod is recorded in `results/target_provenance.txt`.
 - **Interleaving.** R3 conditions run in a fresh random order per round, so slow drift of the VM is
   not attributed to one policy.
 

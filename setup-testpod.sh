@@ -4,6 +4,7 @@
 #
 #   ./setup-testpod.sh            # create/provision + self-check
 #   SKIP_EVENT_CHECK=1 ./setup-testpod.sh   # skip the Tetragon event check
+#   ./setup-testpod.sh --provenance-only   # verify pod == harness/, re-record provenance, change nothing
 #
 # Steps: apply manifest -> wait Ready -> install deps -> copy harness/ into /root
 # -> build io_uring_connect -> start listener -> write provenance -> self-check.
@@ -23,6 +24,44 @@ fail() { printf '\033[1;31m[setup-testpod] FAIL:\033[0m %s\n' "$*" >&2; exit 1; 
 px()   { kubectl exec -n "$NS" "$POD" -- bash -c "$1"; }
 
 for f in "${FILES[@]}"; do [ -f "harness/$f" ] || fail "missing harness/$f"; done
+
+# Provenance: what exactly is in the pod (apt versions are not pinned).
+# Hashes every file copied from harness/, every binary built from it, and any
+# other file left in /root (e.g. the R6 static build).
+BUILT=(io_uring_connect io_uring_udp)
+write_provenance() {   # $1 = mode label
+  local managed=" ${FILES[*]} ${BUILT[*]} "
+  mkdir -p "$(dirname "$PROVENANCE")"
+  {
+    echo "# test pod provenance, written by setup-testpod.sh"
+    echo "mode: $1"
+    echo "date_utc: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+    echo "pod_created: $(kubectl get pod -n "$NS" "$POD" -o jsonpath='{.metadata.creationTimestamp}')"
+    echo "node: $(kubectl get pod -n "$NS" "$POD" -o jsonpath='{.spec.nodeName}')"
+    echo "image_id: $(kubectl get pod -n "$NS" "$POD" -o jsonpath='{.status.containerStatuses[0].imageID}')"
+    echo "kernel: $(px 'uname -r')  arch: $(px 'uname -m')"
+    echo "## packages"
+    px "dpkg-query -W -f='\${Package}=\${Version}\n' python3 python3-scapy liburing-dev gcc procps"
+    echo "## /root sha256 (harness files and binaries built from them)"
+    px 'cd /root && sha256sum '"${FILES[*]} ${BUILT[*]}"
+    echo "## /root sha256 (other files, not managed by this script)"
+    px "cd /root && for f in *; do case \"$managed\" in *\" \$f \"*) ;; *) [ -f \"\$f\" ] && sha256sum \"\$f\";; esac; done; true"
+  } > "$PROVENANCE"
+}
+
+if [ "${1:-}" = "--provenance-only" ]; then
+  phase=$(kubectl get pod -n "$NS" "$POD" -o jsonpath='{.status.phase}' 2>/dev/null || true)
+  [ "$phase" = "Running" ] || fail "pod $NS/$POD is not Running (phase: ${phase:-none})"
+  for f in "${FILES[@]}"; do
+    want=$(sha256sum "harness/$f" | cut -d' ' -f1)
+    got=$(px "sha256sum /root/$f 2>/dev/null" | cut -d' ' -f1 || true)
+    [ "$want" = "$got" ] || fail "/root/$f in the pod differs from harness/$f (or is missing)"
+  done
+  for b in "${BUILT[@]}"; do px "test -x /root/$b" || fail "/root/$b missing in the pod"; done
+  write_provenance "provenance-only (pod not re-provisioned; ${#FILES[@]} files verified against harness/)"
+  say "provenance -> $PROVENANCE"
+  exit 0
+fi
 
 # 1. Pod. restartPolicy=Never: a pod that has exited is not restarted, so recreate it.
 phase=$(kubectl get pod -n "$NS" "$POD" -o jsonpath='{.status.phase}' 2>/dev/null || true)
@@ -52,7 +91,7 @@ say "copied ${#FILES[@]} files to /root"
 # 4. Build the io_uring trigger (build line from the header of io_uring_connect.c).
 px 'cd /root && gcc -O2 -o io_uring_connect io_uring_connect.c -luring'
 px 'cd /root && gcc -O2 -o io_uring_udp io_uring_udp.c -luring'   # R9
-say "built /root/io_uring_connect"
+say "built /root/io_uring_connect and /root/io_uring_udp"
 
 # 5. Listener for R3. A plain `nohup ... &` inside kubectl exec dies with the exec
 #    session; `setsid -f` detaches it into its own session so it survives.
@@ -70,19 +109,8 @@ done
 [ "$up" = 1 ] || fail "listener not accepting on 127.0.0.1:$PORT"
 say "listener UP on 127.0.0.1:$PORT"
 
-# 6. Provenance: what exactly is in the pod (apt versions are not pinned).
-mkdir -p "$(dirname "$PROVENANCE")"
-{
-  echo "# test pod provenance, written by setup-testpod.sh"
-  echo "date_utc: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-  echo "node: $(kubectl get pod -n "$NS" "$POD" -o jsonpath='{.spec.nodeName}')"
-  echo "image_id: $(kubectl get pod -n "$NS" "$POD" -o jsonpath='{.status.containerStatuses[0].imageID}')"
-  echo "kernel: $(px 'uname -r')  arch: $(px 'uname -m')"
-  echo "## packages"
-  px "dpkg-query -W -f='\${Package}=\${Version}\n' python3 python3-scapy liburing-dev gcc procps"
-  echo "## /root sha256"
-  px 'cd /root && sha256sum '"${FILES[*]}"' io_uring_connect'
-} > "$PROVENANCE"
+# 6. Provenance (see write_provenance above).
+write_provenance "full setup"
 say "provenance -> $PROVENANCE"
 
 # 7. Self-check.
