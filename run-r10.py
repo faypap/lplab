@@ -21,9 +21,9 @@ Usage:
   python run-r10.py --no-policy --reps 3 --tag control
   python run-r10.py --policy policies/enf-egress-allowlist-secsock.yaml.tmpl \
                     --policy-name enf-egress-allowlist-secsock --reps 10 --tag connect
-  python run-r10.py --policy policies/enf-egress-allowlist-sendmsg.yaml.tmpl \
-                    --policy-name enf-egress-allowlist-sendmsg --sendmsg-preflight \
-                    --reps 10 --tag sendmsg_allowlist
+  # The run tagged "sendmsg_allowlist" (a P2 destination allow-list at
+  # security_socket_sendmsg) was dropped as invalid: the policy turned out to be a
+  # Family deny-all, not a destination allow-list. See results/INVALID_RUNS.txt.
   python run-r10.py --policy policies/enf-egress-secsock-sendmsg-inet-override.yaml \
                     --policy-name enf-egress-secsock-sendmsg-inet-override \
                     --sendmsg-preflight --reps 10 --tag sendmsg_denyall
