@@ -1,6 +1,6 @@
 # lplab: where to hook egress enforcement in Kubernetes runtime security
 
-**Write-up (5 pages, PDF):** [docs/writeup.pdf](docs/writeup.pdf)
+**Write-up (6 pages, PDF):** [docs/writeup.pdf](docs/writeup.pdf)
 
 A Tetragon egress policy anchored at a system call is blind to the same traffic sent through
 **io_uring**, and even a policy at the right LSM hook misses **TCP Fast Open** unless the send path
